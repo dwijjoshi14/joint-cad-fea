@@ -1,0 +1,6 @@
+part,material,volume_mm3,mass_kg,density_kg_m3,tool
+mount_plate,6061-T6,75506.517,0.203868,2700.0,FreeCAD 1.0.2
+bearing_housing,6061-T6,40429.737,0.109160,2700.0,FreeCAD 1.0.2
+shaft,6061-T6,1917.254,0.005177,2700.0,FreeCAD 1.0.2
+handle,6061-T6,69935.649,0.188826,2700.0,FreeCAD 1.0.2
+encoder_bracket,6061-T6,5293.424,0.014292,2700.0,FreeCAD 1.0.2
