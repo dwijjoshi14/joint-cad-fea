@@ -6,6 +6,8 @@ between them, and five machined parts that hold it together. The parts are
 built by a script, so the CAD is a checked artefact and not a screenshot, and
 every mass in this file comes out of that script.
 
+[![build](https://github.com/dwijjoshi14/joint-cad-fea/actions/workflows/build.yml/badge.svg)](https://github.com/dwijjoshi14/joint-cad-fea/actions/workflows/build.yml)
+
 **Status: day 1 of 6.** The five part files are built headless by
 `tools/export_step.py`, exported to STEP, and checked against a committed mass
 table. There is no assembly yet, no FEA, no drawing and no print. Nothing here
