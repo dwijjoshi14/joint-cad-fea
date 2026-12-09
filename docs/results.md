@@ -6,7 +6,8 @@ Nothing has been measured on a printed part.
 ## Day 1, 2026-12-09
 
 Tool: FreeCAD 1.0.2, revision 39319. Command: `python3 tools/export_step.py`.
-Material: 6061-T6 at 2700 kg/m3.
+Material: 6061-T6 at 2700 kg/m3. Commit 9748f25. The same table was rebuilt on
+a GitHub runner in CI run 48371334454.
 
 ### Part masses
 
@@ -57,9 +58,10 @@ has never failed is not a check.
 
 ### Repeatability
 
-Two rebuilds in a row produced byte identical CSV files. The build is
-deterministic on one machine with one FreeCAD version. That says nothing about
-a second machine, which is why the CI job pins the same 1.0.2 AppImage.
+Two rebuilds in a row produced byte identical CSV files, and the CI run on
+ubuntu-24.04 matched the same table from the same 1.0.2 AppImage. That is two
+machines, both with the same FreeCAD build. It is not yet a third machine with
+a different build, and the numbers are CAD, not parts.
 
 ### What day 1 does not show
 
