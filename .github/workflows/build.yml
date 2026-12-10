@@ -31,5 +31,8 @@ jobs:
       - name: Rebuild and check the mass table
         run: python3 tools/export_step.py --check
 
+      - name: Assemble and check the mates, clearances and inertia
+        run: python3 tools/export_assembly.py --check
+
       - name: Run the tests
         run: python3 -m unittest discover -s tests -v

@@ -5,7 +5,7 @@ Six days. One commit per day, each one ends with a green build.
 | Day | Work | State |
 | --- | --- | --- |
 | 1 | Requirements, parameters, part files, headless STEP export, mass table | done |
-| 2 | Assembly, mates, motion range, interference, BOM, moving inertia | not started |
+| 2 | Assembly, mates, motion range, interference, BOM, moving inertia | done |
 | 3 | Static FEA, three load cases, mesh convergence | not started |
 | 4 | Modal FEA, first three modes, separation check | not started |
 | 5 | Drawing, datums, GD&T, tolerance stack up | not started |
@@ -21,6 +21,26 @@ Six days. One commit per day, each one ends with a green build.
   a mass properties table.
 - A test that rebuilds and compares volume and mass with the committed table
   within 0.1 percent.
+
+## Day 2, what it had to do
+
+- `cad/assembly.py`: the five parts in one frame, placements derived from the
+  part scripts and the motor interface. Motor and coupling added as reference
+  envelopes, because a clearance check needs something to check against.
+- `tools/export_assembly.py`: six mates, fifteen clearance pairs at 24 positions
+  of a full turn, the BOM, and the inertia about the joint axis.
+- A test that the assembly matches the committed BOM and clearance table, that
+  every non contact pair holds 0.2 mm, and that every machined mass adds up.
+- `docs/assembly.md`: the frame, the tables, and what the assembly found.
+
+## Day 2, what it cut
+
+- No fasteners drawn. Screw lengths in the BOM are nominal and no thread is
+  checked.
+- No bearings drawn. A bearing bore is a fit, so it is zero clearance whatever
+  the solid looks like.
+- No part reshaped. The assembly found two bracket problems and reported them
+  instead of redrawing the part under the mass table.
 
 ## Day 1, what it cut
 
