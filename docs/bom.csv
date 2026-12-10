@@ -1,0 +1,15 @@
+item,qty,spec,kind,mass_kg
+mount_plate,1,"100 x 100 x 8 mm, 6061-T6",machined,0.203868
+bearing_housing,1,"50 x 50 x 18 mm, 6061-T6",machined,0.109160
+shaft,1,"6 h6 x 70 mm, 6061-T6",machined,0.005177
+handle,1,"hub 20 mm, arm 60 mm, knob 30 x 80 mm, 6061-T6",machined,0.188826
+encoder_bracket,1,"3 mm plate, 6061-T6",machined,0.014292
+bearing,2,"606, 6 x 17 x 6 mm",hardware,
+standoff,4,"M4 x 32 mm, male female",hardware,
+screw,4,"M4 x 8 mm, housing to standoff",hardware,
+screw,4,"M5 x 20 mm, plate to bench frame",hardware,
+screw,4,"M2.5 x 8 mm, motor to plate",hardware,
+screw,2,"M2 x 8 mm, sensor board",hardware,
+coupling,1,"rigid clamp, 6 to 6 mm, 20 mm outside, 30 mm long",hardware,
+encoder,1,AS5600 module and diametric magnet,hardware,
+motor,1,"maxon EC-i 40, 70 W, 36 V, part 496655",hardware,

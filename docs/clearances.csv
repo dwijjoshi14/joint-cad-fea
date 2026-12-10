@@ -1,0 +1,22 @@
+a,b,kind,value_mm,note
+mount_plate,motor,contact,0.0000,motor flange face on the plate bottom face
+mount_plate,motor,contact,0.0000,22 mm pilot in the 22 H7 plate bore
+bearing_housing,encoder_bracket,contact,0.0000,bracket foot on the housing top face
+handle,shaft,contact,0.0000,handle hub bore 6 on the shaft
+shaft,coupling,contact,0.0000,"coupling bore 6 on the shaft, lower clamp face"
+motor,coupling,contact,0.0000,coupling bore 6 on the motor shaft
+shaft,mount_plate,clearance,13.6015,shaft through the 22 mm plate bore
+shaft,bearing_housing,clearance,3.1000,shaft inside the 12.2 mm shoulder bore
+shaft,encoder_bracket,clearance,0.2000,shaft in the 6.4 mm bracket foot hole
+shaft,motor,clearance,0.5000,"shaft end to motor shaft end, 0.5 mm apart"
+coupling,mount_plate,clearance,1.4142,coupling to the plate top face and bore edge
+coupling,bearing_housing,clearance,1.0000,coupling top face to the housing bottom face
+coupling,encoder_bracket,clearance,1.0000,coupling to the bracket foot
+handle,mount_plate,clearance,26.0000,knob underside to the plate top face
+handle,bearing_housing,clearance,6.0000,arm and hub to the housing
+handle,encoder_bracket,clearance,4.0000,arm to the bracket leg
+handle,motor,clearance,42.2315,handle to the motor body
+mount_plate,bearing_housing,clearance,32.0000,plate top face to the housing bottom face
+mount_plate,encoder_bracket,clearance,32.0000,plate to the bracket leg
+bearing_housing,motor,clearance,21.7223,housing to the motor body
+encoder_bracket,motor,clearance,21.5009,bracket to the motor body

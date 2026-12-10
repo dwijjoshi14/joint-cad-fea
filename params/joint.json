@@ -88,6 +88,31 @@
       "kind": "assumed",
       "source": "tandem-control-model params/joint.json, hand on a 30 mm knob"
     },
+    "handle_inertia_measured_kg_m2": {
+      "value": 0.000586090029,
+      "kind": "measured",
+      "source": "day 2 assembly, tools/export_assembly.py, FreeCAD 1.0.2, handle geometry about the joint axis at 2700 kg/m3"
+    },
+    "shaft_inertia_kg_m2": {
+      "value": 0.000000022892,
+      "kind": "measured",
+      "source": "day 2 assembly, tools/export_assembly.py, FreeCAD 1.0.2, shaft geometry about the joint axis at 2700 kg/m3"
+    },
+    "moving_inertia_kg_m2": {
+      "value": 0.000586112921,
+      "kind": "measured",
+      "source": "day 2 assembly, shaft plus handle about the joint axis; 3.91 times the 0.00015 the control model assumes for the hand"
+    },
+    "minimum_clearance_mm": {
+      "value": 0.2,
+      "kind": "requirement",
+      "source": "day 2, the gap every pair that does not touch must keep in the assembly"
+    },
+    "handle_travel_deg": {
+      "value": 360.0,
+      "kind": "assumed",
+      "source": "day 2, no stop feature is drawn; the clearance check covers a full turn, so any smaller range is inside it"
+    },
     "anti_resonance_hz": {
       "value": 205.0,
       "kind": "derived",
