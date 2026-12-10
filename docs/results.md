@@ -72,3 +72,89 @@ a different build, and the numbers are CAD, not parts.
 - It does not show a manufacturable part. No drawing, no tolerance, no datum.
 - The mass is not a measurement. No part exists.
 - The motor interface is from a vendor model, not from a motor on the bench.
+
+## Day 2, 2026-12-10
+
+Tool: FreeCAD 1.0.2, revision 39319. Command: `python3 tools/export_assembly.py`.
+Material: 6061-T6 at 2700 kg/m3. The full frame and every feature are in
+`docs/assembly.md`; the tables below are the numbers the command printed.
+
+### Mates and clearance
+
+Six mates close to 0.0000 mm: motor flange on the plate, 22 mm pilot in the
+plate bore, bracket foot on the housing top face, hub bore on the shaft, and the
+coupling bore on both shafts.
+
+Fifteen clearance pairs were checked at 24 positions of a full turn of the
+handle, 15 degrees apart. All of them hold 0.2 mm. The table is
+`docs/clearances.csv`.
+
+| Pair | Min, mm |
+| --- | --- |
+| shaft in the 6.4 mm bracket foot hole | 0.200 |
+| shaft end to motor shaft end | 0.500 |
+| coupling to the housing bottom face | 1.000 |
+| coupling to the plate face and bore edge | 1.414 |
+| shaft in the 12.2 mm shoulder bore | 3.100 |
+| arm to the bracket leg | 4.000 |
+| hub and arm to the housing | 6.000 |
+| shaft in the 22 mm plate bore | 13.601 |
+| housing to the motor body | 21.722 |
+| bracket to the motor body | 21.501 |
+| knob underside to the plate face | 26.000 |
+| plate to the housing, over the standoffs | 32.000 |
+
+Method: `distToShape` between every pair of solids, the handle turned by 15
+degrees 24 times, minimum kept. The tightest pair is the shaft in the 6.4 mm
+hole: 0.2 mm on the radius, which is the requirement with nothing left over.
+
+### Motion range
+
+The handle turns 360 degrees and nothing touches through the turn. The arm stays
+4.000 mm above the bracket leg, so the range is not limited by the assembly. No
+stop is drawn.
+
+### Inertia
+
+| Item | kg m2 |
+| --- | --- |
+| shaft | 0.000000022892 |
+| handle | 0.000586090029 |
+| shaft plus handle | 0.000586112921 |
+
+Method: the BRep volume integral about each centre of mass, plus the parallel
+axis term for the 51.47 mm offset of the handle centre of mass. The command also
+reports the 20 mm coupling envelope, 0.000001262073 kg m2, which is not part of
+the total because its mass is not stated in the BOM.
+
+The control model assumes 0.00015 kg m2 for a hand on a 30 mm knob. The drawn
+handle is 3.91 times that. A mass at the 60 mm knob radius that gives 0.00015
+kg m2 is 0.040 kg; the knob alone is 0.153 kg.
+
+### The check can fail
+
+The clearance check was given a bracket foot hole of 6.36 mm instead of 6.4 mm.
+It returned code 1 and printed
+
+```
+FAIL shaft to encoder_bracket clears only 0.180 mm, under 0.2 mm (shaft in the 6.4 mm bracket foot hole)
+```
+
+With 6.4 mm restored it returned code 0 and printed PASS.
+
+### What day 2 found
+
+- The encoder bracket foot has no fastening holes; its two M2 holes are in the
+  leg and run along Z. The assembly locates the bracket but cannot fix it.
+- The sensor holes are 18.5 mm from the joint axis, so a board carried there
+  cannot put the AS5600 on the axis, over the magnet.
+
+Both are bracket shape changes. They were not made on day 2, because a shape
+change moves the mass table that day 1 checks.
+
+### What day 2 does not show
+
+- It does not show the brackets as they will be made. Two of them need a shape
+  change before a drawing can fix them.
+- It does not show strength or stiffness. No FEA yet.
+- It does not show a gap you can hold. There is no tolerance and no part.
