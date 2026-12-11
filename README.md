@@ -8,12 +8,13 @@ every mass, gap and inertia in this file comes out of that script.
 
 [![build](https://github.com/dwijjoshi14/joint-cad-fea/actions/workflows/build.yml/badge.svg)](https://github.com/dwijjoshi14/joint-cad-fea/actions/workflows/build.yml)
 
-**Status: day 2 of 6.** The five part files are built headless, exported to STEP
+**Status: day 3 of 6.** The five part files are built headless, exported to STEP
 and checked against a committed mass table. The assembly puts them in one frame,
 checks six mates and fifteen clearances over a full turn of the handle, writes
 the BOM, and puts the moving inertia against the number the control model
-assumes. There is no FEA, no drawing and no print. Nothing here has been
-measured on a real part.
+assumes. Three static load cases are solved with CalculiX on three meshes each,
+and the mesh convergence is part of the output. There is no modal run, no
+drawing and no print. Nothing here has been measured on a real part.
 
 ## Results, as measured
 
@@ -83,17 +84,45 @@ at that radius. So either the model's figure is the hand only and the joint adds
 3.91 times it, or it is meant to be the whole turning mass and the handle is 3.91
 times too heavy. Day 4 picks the reading, because it changes the first mode.
 
+### Static FEA
+
+From `python3 tools/static_fea.py`, 2026-12-11, CalculiX 2.22 and gmsh 4.13.1
+from the FreeCAD 1.0.2 bundle, 6061-T6 at 68900 MPa:
+
+| Case | Load | Stress in the body | Safety factor | Movement |
+| --- | --- | --- | --- | --- |
+| Motor stall | 1.38 N m on the plate | 0.114 MPa | 2418 | seat moves 0.0001 mm |
+| Handle push | 200 N along the shaft | 9.93 MPa | 27.8 | 0.0054 mm shorter |
+| Clamp torque | 0.52 N m through the shaft | 20.8 MPa | 13.3 | 0.313 deg twist |
+
+Each case runs on three meshes. The change from the second mesh to the third is
+under 5 percent on every number the requirement is judged on: 3.9 percent on the
+plate safety factor, 1.8 percent on the shaft stress in push, 1.0 percent on the
+twist. The peak stress on a sharp edge and the plate's 0.0001 mm deflections are
+reported and not asked to settle, because both sit at the size of the meshing
+error itself.
+
+The shaft is 95.3 N m/rad in torsion, and the control model's 250 N m/rad comes
+from applying G pi d^4 / (32 L) with the shear modulus of steel. In 6061-T6 the
+same formula gives 81.9 N m/rad. The drawn joint is softer than the model by
+about three times, which day 4 has to carry into the first mode. The full tables,
+with the mesh sizes and the closed form checks, are in `docs/static_fea.md`.
+
 ## What is here
 
 ```
 cad/*.py               the five parts, built from primitives
 cad/assembly.py        the frame, the mates, the clearance pairs, the BOM
 cad/step/*.step        the export, one file per part plus the assembly
+fea/mesh.py            gmsh meshing of a STEP part, and the node sets
+tools/static_fea.py    three load cases on three meshes, solved with CalculiX
 params/joint.json      every number with its source or its ASSUMED mark
 docs/requirements.md   envelope, load cases, stiffness, interfaces
 docs/assembly.md       the frame, the mate and clearance tables, what it found
+docs/static_fea.md     the models, the three cases, the convergence, what it found
 docs/bom.csv           the bill of materials, written by the tool
 docs/clearances.csv    every mate and every clearance pair, written by the tool
+docs/fea.csv           every stress, movement and safety factor, written by the tool
 docs/mass_properties.csv  the committed table the build is checked against
 tools/export_step.py   rebuild, export, and check the parts, all headless
 tools/export_assembly.py  assemble, check the gaps, write the BOM and inertia
@@ -115,8 +144,16 @@ python3 tools/export_step.py            # rebuild, write STEP and the mass table
 python3 tools/export_step.py check      # rebuild and compare with the table
 python3 tools/export_assembly.py        # assemble, write the BOM and clearances
 python3 tools/export_assembly.py check  # assemble and compare every gap
+export GMSH=/path/to/gmsh CCX=/path/to/ccx
+python3 tools/static_fea.py             # three load cases, three meshes each
+python3 tools/static_fea.py check       # same, and compare with the table
 python3 -m unittest discover -s tests -v
 ```
+
+gmsh and CalculiX are inside the FreeCAD 1.0.2 release bundle, in `usr/bin`, so
+the FEA needs no separate install and no licence. The run takes about six
+minutes on two cores. Meshes and solver files go to `fea/work/`, which is build
+output and not committed.
 
 The check modes are the ones that matter. The parts fail if a volume or mass
 moves by more than 0.1 percent, or a measured interface is more than 0.01 mm
@@ -159,11 +196,17 @@ flat. The full frame, with every mate and every gap, is in `docs/assembly.md`.
   once the shape is fixed.
 - Masses and inertia are geometry times density. No part has been printed or
   weighed, and no part has been swung on a pendulum.
+- The FEA is linear elastic and static. There is no fatigue, no contact, no
+  preload in the bolted joints and no nonlinear material.
+- The motor screws are a smoothed torque patch on the seating ring and the frame
+  screws are fixed nodes, so the joint stiffness at those screws is not modelled.
+- The peak stress on the sharp step where each flat ends does not settle with the
+  mesh. No fillet is drawn, so that edge needs one before a drawing.
 - FEA on a printed part is not FEA on the real part, and neither exists yet.
 - SolidWorks was not used. FreeCAD 1.0.2 built every file here.
 
 ## What I would add next
 
-Day 3: static FEA on the mount plate and the shaft, three load cases from
-`docs/requirements.md`, and a mesh convergence run to show the number stops
-moving.
+Day 4: modal FEA, the first three modes, and the separation check against the
+8.1 Hz loop and the 205 Hz anti resonance. It has to use the 95.3 N m/rad the
+shaft measures here, not the 250 N m/rad the control model assumes.
