@@ -25,14 +25,20 @@ jobs:
           ./fc.AppImage --appimage-extract
           mv squashfs-root "$HOME/freecad"
 
-      - name: Put freecadcmd on the path
-        run: echo "FREECADCMD=$HOME/freecad/usr/bin/freecadcmd" >> "$GITHUB_ENV"
+      - name: Put freecadcmd, gmsh and CalculiX on the path
+        run: |
+          echo "FREECADCMD=$HOME/freecad/usr/bin/freecadcmd" >> "$GITHUB_ENV"
+          echo "GMSH=$HOME/freecad/usr/bin/gmsh" >> "$GITHUB_ENV"
+          echo "CCX=$HOME/freecad/usr/bin/ccx" >> "$GITHUB_ENV"
 
       - name: Rebuild and check the mass table
         run: python3 tools/export_step.py --check
 
       - name: Assemble and check the mates, clearances and inertia
         run: python3 tools/export_assembly.py --check
+
+      - name: Static FEA, three load cases, mesh convergence
+        run: python3 tools/static_fea.py --check
 
       - name: Run the tests
         run: python3 -m unittest discover -s tests -v
