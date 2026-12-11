@@ -6,7 +6,7 @@ Six days. One commit per day, each one ends with a green build.
 | --- | --- | --- |
 | 1 | Requirements, parameters, part files, headless STEP export, mass table | done |
 | 2 | Assembly, mates, motion range, interference, BOM, moving inertia | done |
-| 3 | Static FEA, three load cases, mesh convergence | not started |
+| 3 | Static FEA, three load cases, mesh convergence | done |
 | 4 | Modal FEA, first three modes, separation check | not started |
 | 5 | Drawing, datums, GD&T, tolerance stack up | not started |
 | 6 | Report, package, PDF drawing, portfolio notes | not started |
@@ -32,6 +32,28 @@ Six days. One commit per day, each one ends with a green build.
 - A test that the assembly matches the committed BOM and clearance table, that
   every non contact pair holds 0.2 mm, and that every machined mass adds up.
 - `docs/assembly.md`: the frame, the tables, and what the assembly found.
+
+## Day 3, what it had to do
+
+- `fea/mesh.py`: mesh a STEP part with gmsh at a given element size, and find
+  the nodes a boundary condition sits on from their coordinates.
+- `tools/static_fea.py`: the three load cases from `docs/requirements.md`, each
+  one solved on three meshes with CalculiX, plus two closed form checks that
+  have to pass before any case is reported.
+- `docs/static_fea.md`: the boundary conditions, the load path, the tables and
+  what the run found.
+- A test that every case has three meshes, that every number the requirement is
+  judged on settles inside 5 percent, and that the safety factors stay above 2.
+
+## Day 3, what it cut
+
+- No fatigue, no contact, no preload. The frame screws are fixed nodes and the
+  motor screws are a smoothed torque patch.
+- No handle. The knob deflection needs it, so only the shaft's share of that
+  number is reported.
+- No fillet at the step where each flat ends. The peak there does not settle
+  with the mesh, and the run reports it as a number that needs a fillet rather
+  than hiding it.
 
 ## Day 2, what it cut
 
