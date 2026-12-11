@@ -158,3 +158,78 @@ change moves the mass table that day 1 checks.
   change before a drawing can fix them.
 - It does not show strength or stiffness. No FEA yet.
 - It does not show a gap you can hold. There is no tolerance and no part.
+
+## Day 3, 2026-12-11
+
+Tool: CalculiX 2.22 and gmsh 4.13.1, both from the FreeCAD 1.0.2 bundle, revision
+39319. Command: `python3 tools/static_fea.py`. Material: 6061-T6, E 68900 MPa,
+Poisson 0.33, yield 276 MPa. The full tables are in `docs/static_fea.md` and
+`docs/fea.csv`.
+
+### The pipeline checks itself first
+
+| Check | Finite element | Closed form | Error |
+| --- | --- | --- | --- |
+| 1000 N on a 10 x 10 x 100 mm bar, extension | 0.014457 mm | 0.014514 mm | -0.39 percent |
+| Same bar, stress in the middle | 10.296 MPa | 10.000 MPa | +2.96 percent |
+| 0.52 N m on a 6 x 40 mm cylinder, twist | 0.006308 rad | 0.006311 rad | -0.05 percent |
+
+A run that cannot reproduce a bar in tension is not a result, so these three
+come first and stop the run if they miss.
+
+### The three load cases
+
+The table gives the finest mesh in each case. The safety factor is read away
+from the clamped and loaded faces, because a linear elastic peak on those faces
+has no finite value and moves with every mesh.
+
+| Case | Load | Stress, MPa | Safety factor | Movement |
+| --- | --- | --- | --- | --- |
+| motor stall | 1.38 N m on the plate | 0.114 | 2418 | seat mean 0.00006 mm |
+| handle push | 200 N along the shaft | 9.93 | 27.8 | 0.005391 mm shorter |
+| clamp torque | 0.52 N m through the shaft | 20.8 | 13.3 | 0.31258 deg twist, 95.32 N m/rad |
+
+The nominal stress in push is 200 N over 28.27 mm2, 7.07 MPa, and the middle of
+the shaft reads 7.14 MPa in the model. The torsion case is 12.3 MPa of shear at
+the surface, which is 21.3 MPa in von Mises, and the model reads 20.8 MPa.
+
+### Mesh convergence
+
+| Case | Number | Change from the second mesh to the third |
+| --- | --- | --- |
+| plate, stall | safety factor | 3.9 percent |
+| plate, stall | stress away from the face | 3.7 percent |
+| shaft, push | shortening | 0.8 percent |
+| shaft, push | stress away from the faces | 1.8 percent |
+| shaft, clamp | twist | 1.0 percent |
+| shaft, clamp | stiffness | 1.0 percent |
+| shaft, clamp | stress away from the faces | 1.0 percent |
+
+The check fails above 5 percent and it passes. Two numbers are reported and not
+asked to settle: the peak on a sharp edge, and the plate's deflections, which
+come out at about 0.0001 mm, the same size as the meshing error itself.
+
+### What day 3 found
+
+- Every case passes with a wide margin: 2418 times yield on the plate, 27.8
+  times on the shaft in push, 13.3 times in torsion.
+- The plate carries 1.38 N m with 0.114 MPa. Its 8 mm thickness is not set by
+  this load.
+- The shaft is 95.3 N m/rad in torsion. The control model's 250 N m/rad comes
+  from G pi d^4 / (32 L) with the shear modulus of steel; in 6061-T6 the same
+  formula gives 81.9 N m/rad. The drawn joint is about three times softer than
+  the model assumes, and day 4's first mode has to use the measured number.
+- The sharp step where each flat ends carries the only serious stress: 17.7 MPa
+  in push and 36.1 MPa in torsion, and it does not settle with the mesh. It
+  needs a fillet before a drawing.
+
+### What day 3 does not show
+
+- It does not show fatigue. Each case is a single static load.
+- It does not show a bolted joint. No preload, no contact, no bearing stress
+  under a screw head.
+- It does not show the knob deflection. The handle is not in the model.
+- It does not show a sideways push on the knob. The requirement is a push along
+  the shaft, and that is the load applied.
+- It is not a test. The material is a datasheet, the geometry is CAD, and no
+  part has been printed.
