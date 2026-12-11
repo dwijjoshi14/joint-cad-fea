@@ -1,1 +1,182 @@
-PLACEHOLDER
+{
+  "project": "joint-cad-fea",
+  "note": "The mechanical half of the joint that tandem-control-model simulates. Every value is either a datasheet value, a value measured from a vendor STEP model, or a derivation recorded here. Nothing here has been measured on a printed part.",
+  "source_control_model": "dwijjoshi14/tandem-control-model params/joint.json, read 2026-12-09",
+  "values": {
+    "motor": {
+      "value": "maxon EC-i 40, 70 W, 36 V, part 496655",
+      "kind": "datasheet",
+      "source": "maxongroup.com product page 496655, read 2026-12-09"
+    },
+    "motor_flange_diameter_mm": {
+      "value": 40.0,
+      "kind": "datasheet",
+      "source": "maxon catalogue page EN-308, EC-i 40 70 W, outer diameter 40 mm"
+    },
+    "motor_body_diameter_mm": {
+      "value": 39.9,
+      "kind": "measured",
+      "source": "maxon STEP model 496654_ec-i40_70w_a.stp, cylindrical face radius 19.95 mm, measured in FreeCAD 1.0.2 on 2026-12-09"
+    },
+    "motor_length_mm": {
+      "value": 36.0,
+      "kind": "datasheet",
+      "source": "maxon catalogue page EN-308, motor length 36 mm"
+    },
+    "motor_mass_g": {
+      "value": 250.0,
+      "kind": "datasheet",
+      "source": "maxon catalogue page EN-308, weight 250 g"
+    },
+    "motor_pilot_diameter_mm": {
+      "value": 22.0,
+      "kind": "measured",
+      "source": "maxon STEP model 496654_ec-i40_70w_a.stp, cylindrical face radius 11.0 mm at the flange face, measured in FreeCAD 1.0.2 on 2026-12-09"
+    },
+    "motor_pilot_depth_mm": {
+      "value": 0.75,
+      "kind": "measured",
+      "source": "same STEP model, pilot face length 0.75 mm"
+    },
+    "motor_hole_count": {
+      "value": 4,
+      "kind": "measured",
+      "source": "same STEP model, four 2.5 mm holes at 90 degree spacing"
+    },
+    "motor_hole_diameter_mm": {
+      "value": 2.5,
+      "kind": "measured",
+      "source": "same STEP model, hole radius 1.25 mm"
+    },
+    "motor_hole_circle_mm": {
+      "value": 32.0,
+      "kind": "measured",
+      "source": "same STEP model, hole centres at 16.0 mm from the axis"
+    },
+    "motor_shaft_diameter_mm": {
+      "value": 6.0,
+      "kind": "measured",
+      "source": "same STEP model, shaft radius 3.0 mm"
+    },
+    "motor_shaft_length_mm": {
+      "value": 18.5,
+      "kind": "measured",
+      "source": "same STEP model, shaft protrudes 18.5 mm from the flange face"
+    },
+    "coupling_shaft_diameter_mm": {
+      "value": 6.0,
+      "kind": "requirement",
+      "source": "handoff section 5, shaft 6 mm"
+    },
+    "clamp_face_distance_mm": {
+      "value": 40.0,
+      "kind": "requirement",
+      "source": "handoff section 5, 40 mm between clamp faces; the same length the control model uses for its coupling stiffness"
+    },
+    "handle_knob_diameter_mm": {
+      "value": 30.0,
+      "kind": "requirement",
+      "source": "handoff section 5, handle on a 30 mm knob"
+    },
+    "coupling_stiffness_nm_per_rad": {
+      "value": 250.0,
+      "kind": "derived",
+      "source": "tandem-control-model params/joint.json, G pi d^4 / (32 L) with d 6 mm, L 40 mm, G 79.3 GPa"
+    },
+    "hand_inertia_kg_m2": {
+      "value": 0.00015,
+      "kind": "assumed",
+      "source": "tandem-control-model params/joint.json, hand on a 30 mm knob"
+    },
+    "handle_inertia_measured_kg_m2": {
+      "value": 0.000586090029,
+      "kind": "measured",
+      "source": "day 2 assembly, tools/export_assembly.py, FreeCAD 1.0.2, handle geometry about the joint axis at 2700 kg/m3"
+    },
+    "shaft_inertia_kg_m2": {
+      "value": 0.000000022892,
+      "kind": "measured",
+      "source": "day 2 assembly, tools/export_assembly.py, FreeCAD 1.0.2, shaft geometry about the joint axis at 2700 kg/m3"
+    },
+    "moving_inertia_kg_m2": {
+      "value": 0.000586112921,
+      "kind": "measured",
+      "source": "day 2 assembly, shaft plus handle about the joint axis; 3.91 times the 0.00015 the control model assumes for the hand"
+    },
+    "shaft_torsion_stiffness_nm_per_rad": {
+      "value": 95.31609,
+      "kind": "measured",
+      "source": "day 3 static FEA, tools/static_fea.py, shaft between the clamp face at z 20 and the flat centre at z 55, CalculiX 2.22 on the 27056 element mesh, 0.31258 deg at 0.52 N m; closed form for the same gauge is 94.1 N m/rad"
+    },
+    "coupling_stiffness_from_steel_nm_per_rad": {
+      "value": 250.0,
+      "kind": "derived",
+      "source": "the control model applies G pi d^4 / (32 L) with G 79.3 GPa, a steel shaft; 6061-T6 has G 25.9 GPa, so the same formula gives 81.9 N m/rad and the drawn shaft is three times softer than the value the model assumes"
+    },
+    "clamp_required_torque_nm": {
+      "value": 0.52,
+      "kind": "requirement",
+      "source": "docs/requirements.md, no slip at 2 times the 0.26 N m rated torque"
+    },
+    "clamp_slip_capacity_nm": {
+      "value": 2.0833,
+      "kind": "derived",
+      "source": "day 3, M3 at 2.5 N m with nut factor 0.2 gives 4167 N clamp force, friction 0.2 assumed and a 2.5 mm contact radius on the flat; with the 2917 N proof load of an 8.8 screw the capacity is 1.458 N m, still 2.8 times the 0.52 N m needed"
+    },
+    "minimum_clearance_mm": {
+      "value": 0.2,
+      "kind": "requirement",
+      "source": "day 2, the gap every pair that does not touch must keep in the assembly"
+    },
+    "handle_travel_deg": {
+      "value": 360.0,
+      "kind": "assumed",
+      "source": "day 2, no stop feature is drawn; the clearance check covers a full turn, so any smaller range is inside it"
+    },
+    "anti_resonance_hz": {
+      "value": 205.0,
+      "kind": "derived",
+      "source": "tandem-control-model, shaft anti resonance used as the modal separation target"
+    },
+    "position_loop_hz": {
+      "value": 0.81,
+      "kind": "derived",
+      "source": "tandem-control-model, position loop crossover"
+    },
+    "encoder_noise_deg": {
+      "value": 0.05,
+      "kind": "assumed",
+      "source": "handoff section 5, the angle error budget the stack up is compared with"
+    },
+    "bearing": {
+      "value": "606, 6 x 17 x 6 mm, two per housing",
+      "kind": "datasheet",
+      "source": "SKF 606 catalogue entry, 6 mm bore, 17 mm outside diameter, 6 mm width"
+    },
+    "material": {
+      "value": "6061-T6",
+      "kind": "datasheet",
+      "source": "ASM Handbook volume 2, E 68.9 GPa, yield 276 MPa, density 2700 kg/m3"
+    },
+    "material_density_kg_m3": {
+      "value": 2700.0,
+      "kind": "datasheet",
+      "source": "ASM Handbook volume 2, 6061-T6"
+    },
+    "material_yield_mpa": {
+      "value": 276.0,
+      "kind": "datasheet",
+      "source": "ASM Handbook volume 2, 6061-T6"
+    },
+    "material_modulus_gpa": {
+      "value": 68.9,
+      "kind": "datasheet",
+      "source": "ASM Handbook volume 2, 6061-T6"
+    }
+  },
+  "timing": {
+    "current_loop_hz": 20000,
+    "velocity_loop_hz": 2000,
+    "position_loop_hz": 1000
+  }
+}
