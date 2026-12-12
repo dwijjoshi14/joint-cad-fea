@@ -7,7 +7,7 @@ Six days. One commit per day, each one ends with a green build.
 | 1 | Requirements, parameters, part files, headless STEP export, mass table | done |
 | 2 | Assembly, mates, motion range, interference, BOM, moving inertia | done |
 | 3 | Static FEA, three load cases, mesh convergence | done |
-| 4 | Modal FEA, first three modes, separation check | not started |
+| 4 | Modal FEA, first three modes, separation check | done |
 | 5 | Drawing, datums, GD&T, tolerance stack up | not started |
 | 6 | Report, package, PDF drawing, portfolio notes | not started |
 
@@ -44,6 +44,33 @@ Six days. One commit per day, each one ends with a green build.
   what the run found.
 - A test that every case has three meshes, that every number the requirement is
   judged on settles inside 5 percent, and that the safety factors stay above 2.
+
+## Day 4, what it had to do
+
+- `fea/modal.py`: the CalculiX frequency step and the reader for the modes, in
+  the same units and from the same mesh as day 3.
+- `tools/modal_fea.py`: the shaft and the handle fused into the moving body in
+  the assembly frame, held at the coupling clamp face and at the two bearing
+  bores, six modes on three meshes, plus a cantilever with a closed form first
+  mode that has to pass before any mode is reported.
+- The mount plate as its own case, to show a fixed base is a stiff support.
+- `docs/modal_fea.md`: the model, the tables, the separation against the 8.1 Hz
+  loop and the 205 Hz anti resonance, and what the run found.
+- A test that the first mode is above the loop, that every reported mode is 20
+  percent from the anti resonance, that every mode settles inside 5 percent, and
+  that the first mode matches the day 3 stiffness.
+
+## Day 4, what it cut
+
+- No frame, motor or coupling joint in the model. The supports are fixed nodes
+  at the coupling clamp face and at the bearing bores, and the plate is run on
+  its own to check that this cut is a stiff one.
+- No bearing stiffness. A 606 bearing is a stiff radial spring of finite
+  stiffness, and this model makes it rigid.
+- No damping and no measured mode. The frequencies are undamped, and no mode has
+  a measured width.
+- No sweep of the handle angle. Only the drawn position with the arm along +X
+  is run.
 
 ## Day 3, what it cut
 

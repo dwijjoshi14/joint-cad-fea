@@ -8,13 +8,15 @@ every mass, gap and inertia in this file comes out of that script.
 
 [![build](https://github.com/dwijjoshi14/joint-cad-fea/actions/workflows/build.yml/badge.svg)](https://github.com/dwijjoshi14/joint-cad-fea/actions/workflows/build.yml)
 
-**Status: day 3 of 6.** The five part files are built headless, exported to STEP
+**Status: day 4 of 6.** The five part files are built headless, exported to STEP
 and checked against a committed mass table. The assembly puts them in one frame,
 checks six mates and fifteen clearances over a full turn of the handle, writes
 the BOM, and puts the moving inertia against the number the control model
 assumes. Three static load cases are solved with CalculiX on three meshes each,
-and the mesh convergence is part of the output. There is no modal run, no
-drawing and no print. Nothing here has been measured on a real part.
+and the mesh convergence is part of the output. The moving parts are then solved
+for their first six modes, and the first three are put against the 8.1 Hz loop
+and the 205 Hz anti resonance. There is no drawing and no print. Nothing here
+has been measured on a real part.
 
 ## Results, as measured
 
@@ -80,9 +82,10 @@ requirement with nothing left over. The full table is in `docs/assembly.md`.
 
 The drawn handle is 3.91 times the inertia the control model assumes. The knob
 alone is 0.153 kg at a 60 mm radius; 0.00015 kg m2 is about the inertia of 40 g
-at that radius. So either the model's figure is the hand only and the joint adds
-3.91 times it, or it is meant to be the whole turning mass and the handle is 3.91
-times too heavy. Day 4 picks the reading, because it changes the first mode.
+at that radius. Day 4 settles the reading: 0.00015 kg m2 is the hand alone, and
+the joint is 3.91 times heavier than the control model assumes. The first mode is
+73.37 Hz at the drawn mass and would sit near 145 Hz at 0.00015 kg m2, so the
+verdict is the same either way, but P2 has to use 0.000586 kg m2.
 
 ### Static FEA
 
@@ -96,17 +99,42 @@ from the FreeCAD 1.0.2 bundle, 6061-T6 at 68900 MPa:
 | Clamp torque | 0.52 N m through the shaft | 20.8 MPa | 13.3 | 0.313 deg twist |
 
 Each case runs on three meshes. The change from the second mesh to the third is
-under 5 percent on every number the requirement is judged on: 3.9 percent on the
-plate safety factor, 1.8 percent on the shaft stress in push, 1.0 percent on the
-twist. The peak stress on a sharp edge and the plate's 0.0001 mm deflections are
-reported and not asked to settle, because both sit at the size of the meshing
-error itself.
+under 5 percent on every number the requirement is judged on: 1.8 percent on the
+shaft stress in push, 1.0 percent on the twist. The peak stress on a sharp edge,
+the plate's 0.0001 mm deflections and the plate's 0.114 MPa stress are reported
+and not asked to settle, because all three sit at the size of the meshing error
+itself. gmsh does not build the same mesh twice, so the plate is compared at 10
+percent and the shaft cases at 1 percent.
 
 The shaft is 95.3 N m/rad in torsion, and the control model's 250 N m/rad comes
 from applying G pi d^4 / (32 L) with the shear modulus of steel. In 6061-T6 the
 same formula gives 81.9 N m/rad. The drawn joint is softer than the model by
-about three times, which day 4 has to carry into the first mode. The full tables,
+about three times, and day 4 carries that into the first mode. The full tables,
 with the mesh sizes and the closed form checks, are in `docs/static_fea.md`.
+
+### Modal FEA
+
+From `python3 tools/modal_fea.py`, 2026-12-12, CalculiX 2.22 and gmsh 4.13.1 from
+the FreeCAD 1.0.2 bundle. The shaft and the handle are fused into one 0.194003 kg
+body, held at the coupling clamp face and radially at the two bearing bores:
+
+| Mode | 4.0 mm | 3.0 mm | 2.2 mm | What moves |
+| --- | --- | --- | --- | --- |
+| 1 | 75.78 Hz | 73.71 Hz | 73.37 Hz | the handle turns about the joint axis |
+| 2 | 126.12 Hz | 126.08 Hz | 123.91 Hz | the handle rocks across the axis |
+| 3 | 323.64 Hz | 329.03 Hz | 324.11 Hz | the knob swings about the axis |
+
+| Rule | Needs | First mode | |
+| --- | --- | --- | --- |
+| above 10 times the 0.81 Hz loop | 8.10 Hz | 73.37 Hz, 9.06 times | clear |
+| 20 percent from the 205 Hz anti resonance | outside 164 to 246 Hz | 73.37 Hz, 64.2 percent away | clear |
+
+The first mode is a torsion mode of the handle on the shaft, and it matches the
+day 3 stiffness: the band from the measured 95.32 N m/rad is 64.18 to 75.94 Hz
+and the model sits at 73.37 Hz inside it. The closest of the six modes to the
+anti resonance is mode 2 at 123.91 Hz, 39.6 percent away, so the band is empty.
+The plate's own first mode is 4108 Hz, so a fixed base is a fair support for a
+73 Hz joint. The full tables are in `docs/modal_fea.md`.
 
 ## What is here
 
@@ -115,14 +143,18 @@ cad/*.py               the five parts, built from primitives
 cad/assembly.py        the frame, the mates, the clearance pairs, the BOM
 cad/step/*.step        the export, one file per part plus the assembly
 fea/mesh.py            gmsh meshing of a STEP part, and the node sets
+fea/modal.py           the CalculiX frequency step, and the reader for the modes
 tools/static_fea.py    three load cases on three meshes, solved with CalculiX
+tools/modal_fea.py     the moving body, six modes on three meshes, separation
 params/joint.json      every number with its source or its ASSUMED mark
 docs/requirements.md   envelope, load cases, stiffness, interfaces
 docs/assembly.md       the frame, the mate and clearance tables, what it found
 docs/static_fea.md     the models, the three cases, the convergence, what it found
+docs/modal_fea.md      the modal model, the modes, the separation, what it found
 docs/bom.csv           the bill of materials, written by the tool
 docs/clearances.csv    every mate and every clearance pair, written by the tool
 docs/fea.csv           every stress, movement and safety factor, written by the tool
+docs/modal.csv         every eigenfrequency and mode kind, written by the tool
 docs/mass_properties.csv  the committed table the build is checked against
 tools/export_step.py   rebuild, export, and check the parts, all headless
 tools/export_assembly.py  assemble, check the gaps, write the BOM and inertia
@@ -147,6 +179,8 @@ python3 tools/export_assembly.py check  # assemble and compare every gap
 export GMSH=/path/to/gmsh CCX=/path/to/ccx
 python3 tools/static_fea.py             # three load cases, three meshes each
 python3 tools/static_fea.py check       # same, and compare with the table
+python3 tools/modal_fea.py              # six modes, three meshes each
+python3 tools/modal_fea.py check        # same, and compare with the table
 python3 -m unittest discover -s tests -v
 ```
 
@@ -158,13 +192,21 @@ output and not committed.
 The check modes are the ones that matter. The parts fail if a volume or mass
 moves by more than 0.1 percent, or a measured interface is more than 0.01 mm
 from the requirement. The assembly fails if a mate stops closing, a clearance
-drops under 0.2 mm, or the inertia moves by more than 1 percent.
+drops under 0.2 mm, or the inertia moves by more than 1 percent. The static FEA
+fails if a number the requirement is judged on moves more than 5 percent between
+the last two meshes, or more than 1 percent from the committed table. The modal
+run fails if the first mode is under 8.1 Hz, if a mode is inside 20 percent of
+205 Hz, or if a mode moves more than 5 percent.
 
-Both checks were given a fault on purpose and both returned code 1: the shaft
-volume raised 1 percent, and the bracket foot hole cut to 6.36 mm, which printed
+All four checks were given a fault on purpose and all four returned code 1: the
+shaft volume raised 1 percent, the bracket foot hole cut to 6.36 mm, the
+committed shaft twist raised from 0.312579 to 0.350000 degrees, and the committed
+first mode raised from 73.37 to 77.00 Hz. Two of them printed
 
 ```
 FAIL shaft to encoder_bracket clears only 0.180 mm, under 0.2 mm (shaft in the 6.4 mm bracket foot hole)
+FAIL shaft_clamp_torque twist_deg at 0.7 mm is 0.312579 against committed 0.350000
+FAIL moving_assembly mode 1 at 2.2 mm is 73.37 Hz against committed 77.00 Hz
 ```
 
 ## How the joint goes together
@@ -202,11 +244,17 @@ flat. The full frame, with every mate and every gap, is in `docs/assembly.md`.
   screws are fixed nodes, so the joint stiffness at those screws is not modelled.
 - The peak stress on the sharp step where each flat ends does not settle with the
   mesh. No fillet is drawn, so that edge needs one before a drawing.
+- The plate's stress and safety factor are bounds and not settled values. gmsh
+  does not build the same mesh twice, and the number is 0.04 percent of yield, so
+  a re-mesh moves it about 3 percent. The plate is compared at 10 percent.
+- The modal model has no frame, motor or coupling joint in it. The supports are
+  fixed nodes, the bearings are rigid, and there is no damping. It is one handle
+  position, with the arm along +X.
 - FEA on a printed part is not FEA on the real part, and neither exists yet.
 - SolidWorks was not used. FreeCAD 1.0.2 built every file here.
 
 ## What I would add next
 
-Day 4: modal FEA, the first three modes, and the separation check against the
-8.1 Hz loop and the 205 Hz anti resonance. It has to use the 95.3 N m/rad the
-shaft measures here, not the 250 N m/rad the control model assumes.
+Day 5: the drawing, the datums, the GD&T and the tolerance stack up. The stack
+up has to carry the 0.2 mm the shaft has in the bracket foot hole, and the
+0.05 degree angle error budget at the handle.

@@ -197,17 +197,47 @@ the surface, which is 21.3 MPa in von Mises, and the model reads 20.8 MPa.
 
 | Case | Number | Change from the second mesh to the third |
 | --- | --- | --- |
-| plate, stall | safety factor | 3.9 percent |
-| plate, stall | stress away from the face | 3.7 percent |
 | shaft, push | shortening | 0.8 percent |
 | shaft, push | stress away from the faces | 1.8 percent |
 | shaft, clamp | twist | 1.0 percent |
 | shaft, clamp | stiffness | 1.0 percent |
 | shaft, clamp | stress away from the faces | 1.0 percent |
 
-The check fails above 5 percent and it passes. Two numbers are reported and not
-asked to settle: the peak on a sharp edge, and the plate's deflections, which
-come out at about 0.0001 mm, the same size as the meshing error itself.
+The check fails above 5 percent and it passes. Three numbers are reported and not
+asked to settle: the peak on a sharp edge, the plate's deflections, which come
+out at about 0.0001 mm, and the plate's stress, which is 0.04 percent of yield
+and moves a few percent when the same case is re-meshed. gmsh built 10542 to
+10574 elements at 3.5 mm on four runs of the same STEP file, so the plate's
+stress and safety factor are compared at 10 percent and not at 1 percent. The
+shaft cases settle and are compared at 1 percent.
+
+### The check can fail
+
+The static check was given a fault on purpose: the committed twist of the shaft
+at 0.7 mm was raised from 0.312579 to 0.350000 degrees. It returned code 1 and
+printed
+
+```
+FAIL shaft_clamp_torque twist_deg at 0.7 mm is 0.312579 against committed 0.350000
+```
+
+With the table restored it returned code 0 and printed PASS.
+
+The same run printed two more lines that the fault did not cause:
+
+```
+FAIL plate_stall_torque safety_factor still moves 7.20 % between the last two meshes
+FAIL plate_stall_torque max_von_mises_away_mpa at 3.5 mm is 0.122240 against committed 0.118544
+```
+
+That was a defect in the check and not in the model. gmsh does not build the
+same mesh twice: four runs of the same STEP file at 3.5 mm, with the element
+count pinned to one thread, gave 10542, 10543, 10551 and 10574 elements. The
+plate's stress is 0.114 MPa, 0.04 percent of yield, and it follows the mesh by
+about 3 percent. A number that moves 3 percent on its own cannot be checked at 1
+percent, so the plate's stress and the safety factor that follows from it are
+now reported as bounds and compared at 10 percent, and the convergence claim
+covers the shaft cases, which do settle. The day 3 numbers did not change.
 
 ### What day 3 found
 
@@ -233,3 +263,109 @@ come out at about 0.0001 mm, the same size as the meshing error itself.
   the shaft, and that is the load applied.
 - It is not a test. The material is a datasheet, the geometry is CAD, and no
   part has been printed.
+
+## Day 4, 2026-12-12
+
+Tool: CalculiX 2.22 and gmsh 4.13.1, both from the FreeCAD 1.0.2 bundle, revision
+39319. Command: `python3 tools/modal_fea.py`. Material: 6061-T6, E 68900 MPa,
+Poisson 0.33, 2700 kg/m3. The full tables are in `docs/modal_fea.md` and
+`docs/modal.csv`.
+
+### The model
+
+The shaft and the handle are fused in the assembly frame into one solid of
+71852.903 mm3, 0.194003 kg and 0.000586112921 kg m2 about the joint axis, which
+is the day 2 number. It is held at the coupling clamp face, z 29 to 39 mm, and
+radially at the two bearing bores, z 46 to 58 mm. Six modes are computed on three
+meshes.
+
+### The pipeline checks itself first
+
+| Check | Finite element | Closed form | Error |
+| --- | --- | --- | --- |
+| 10 x 10 x 100 mm cantilever, first bending mode | 814.55 Hz | 816.03 Hz | -0.18 percent |
+
+### The first three modes
+
+| Mode | 4.0 mm | 3.0 mm | 2.2 mm | What moves |
+| --- | --- | --- | --- | --- |
+| 1 | 75.78 Hz | 73.71 Hz | 73.37 Hz | the handle turns about the joint axis, the hub turns 93 percent as far as the knob |
+| 2 | 126.12 Hz | 126.08 Hz | 123.91 Hz | the handle rocks across the axis |
+| 3 | 323.64 Hz | 329.03 Hz | 324.11 Hz | the knob swings about the axis, the arm bending |
+
+### Separation
+
+| Rule | Value | First mode | Verdict |
+| --- | --- | --- | --- |
+| above 10 times the 0.81 Hz position loop | 8.10 Hz | 73.37 Hz, 9.06 times | clear |
+| 20 percent from the 205 Hz anti resonance | 164 to 246 Hz is not allowed | 73.37 Hz, 64.2 percent away | clear |
+
+The closest of the six modes to 205 Hz is mode 2 at 123.91 Hz, 39.6 percent away,
+so the band is empty. Neither rule binds.
+
+### The first mode against the day 3 stiffness
+
+| Quantity | Value |
+| --- | --- |
+| day 3 shaft, 95.32 N m/rad over 35 mm, rigid handle | 64.18 Hz |
+| same shaft over the 25 mm to the hub | 75.94 Hz |
+| model, finest mesh | 73.37 Hz |
+| stiffness the model implies over those 25 mm | 124.6 N m/rad |
+| plain 6 mm shaft over 25 mm, G pi d^4 / 32 L | 131.8 N m/rad |
+
+### The frame under the joint
+
+The mount plate on its four M5 frame holes reads 4164.33, 4124.13 and 4108.18 Hz
+on the three meshes. Its first mode is 56 times the joint's, so a fixed base is a
+fair support for this joint.
+
+### The inertia reading
+
+Day 2 left it open. This run settles it: 0.00015 kg m2 is the hand alone. The
+drawn handle is 3.91 times that on its own, and a hand cannot make the turning
+mass smaller. 0.00015 kg m2 is 0.040 kg at the 60 mm grip radius, and the drawn
+knob alone is 0.153 kg. The joint is therefore 3.91 times heavier than the
+control model assumes, and P2 has to use 0.000586 kg m2. The verdict does not
+change: at 0.00015 kg m2 the first mode would sit near 145 Hz, which clears both
+rules too.
+
+### The check can fail
+
+The modal check was given a fault on purpose: the committed first mode at 2.2 mm
+was raised from 73.37 to 77.00 Hz. It returned code 1 and printed
+
+```
+FAIL moving_assembly mode 1 at 2.2 mm is 73.37 Hz against committed 77.00 Hz
+```
+
+With the table restored it returned code 0 and printed PASS.
+
+### What day 4 found
+
+- The first mode is 73.37 Hz, a torsion mode of the handle on the shaft. It is
+  9.06 times the 8.1 Hz loop and 64 percent from the 205 Hz anti resonance, so
+  both rules pass with room.
+- The mode matches the day 3 stiffness. The band from the measured 95.32 N m/rad
+  is 64.18 to 75.94 Hz and the model sits at 73.37 Hz, inside it. The hub grips
+  the shaft from z 64, so the spring is 25 mm long and not the 35 mm of the day 3
+  gauge.
+- The bearing support has to be radial only. Holding X and Y on the same nodes,
+  which is the obvious way to write it, gives 128.8 Hz and a rocking mode, and
+  that is wrong by 76 percent.
+- The joint is 3.91 times the inertia the control model assumes. The first mode
+  would be near 145 Hz at 0.00015 kg m2, so the verdict is the same, but the
+  drawn mass is what P2 has to use.
+- The plate's first mode is 4108 Hz, so the fixed base under the joint is fair.
+
+### What day 4 does not show
+
+- It does not show the frame, the motor or the coupling joint. The supports are
+  fixed nodes at the coupling clamp face and at the bearing bores.
+- It does not show the bearing stiffness. A 606 bearing is a stiff radial spring
+  of finite stiffness and this model makes it rigid.
+- It does not show damping. The frequencies are undamped and no mode has a
+  measured width.
+- It does not show the joint at any position but the one drawn, with the arm
+  along +X.
+- It is not a test. The material is a datasheet, the geometry is CAD, and no part
+  has been printed.
