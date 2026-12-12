@@ -60,7 +60,8 @@ Deflection of the motor seating face:
 | 2.5 | 0.000060 | 0.000103 | 0.000003 | 0.000012 |
 
 The requirement is a safety factor above 2 and a pilot face deflection under
-0.2 mm. The plate answers with 2418 and 0.0001 mm. It is not close.
+0.2 mm. The plate answers with 2418 and 0.0001 mm. It is not close. Both of these
+are bounds and not settled values, for the reason in the convergence section.
 
 The peak stress in the first table sits on the edge of the load ring, where the
 traction jumps from zero to its full value. That peak is the model, not the
@@ -124,25 +125,35 @@ such in `params/joint.json`, and the margin survives the weaker of the two.
 
 | Case | Number | Change from 1.0 to 0.7 mm |
 | --- | --- | --- |
-| plate, stall | safety factor | 3.9 percent |
-| plate, stall | stress away from the face | 3.7 percent |
 | shaft, push | shortening | 0.8 percent |
 | shaft, push | stress away from the faces | 1.8 percent |
 | shaft, clamp | twist | 1.0 percent |
 | shaft, clamp | stiffness | 1.0 percent |
 | shaft, clamp | stress away from the faces | 1.0 percent |
 
-The check fails above 5 percent between the last two meshes, and it passes. The
-plate case is compared from 3.5 to 2.5 mm.
+The check fails above 5 percent between the last two meshes, and it passes.
 
-Two numbers are reported and not asked to settle, and the reason is the same in
-both. A peak on a sharp edge or on the edge of a load patch has no finite value
-in a linear elastic model, so refining the mesh only sharpens it:
+Three numbers are reported and not asked to settle. A peak on a sharp edge or on
+the edge of a load patch has no finite value in a linear elastic model, so
+refining the mesh only sharpens it. The plate's stress is a different case: it is
+real, but it is 0.04 percent of yield and the mesh under it is not reproducible.
 
 | Number | Why it does not settle |
 | --- | --- |
 | peak stress over the whole part | the load or the clamp ends on a sharp edge |
 | plate deflections | about 0.0001 mm, the size of the meshing error itself |
+| plate stress away from the face, and its safety factor | 0.114 MPa, and a re-mesh moves it a few percent |
+
+### The plate case is a bound, and why
+
+gmsh does not build the same mesh twice. Four runs of the same STEP file at
+3.5 mm, with the element count pinned to one thread, gave 10542, 10543, 10551 and
+10574 elements. The plate's stress follows the mesh: 0.1185 MPa on the mesh this
+table was written on, 0.1222 MPa on a re-run, 0.1141 MPa at 2.5 mm. A number that
+moves 3 percent on its own cannot be checked at 1 percent, so the plate's stress
+and the safety factor that follows from it are reported as bounds and compared
+at 10 percent. That still catches a change of load, material or boundary
+condition. The shaft cases do settle, and they are compared at 1 percent.
 
 ## What day 3 found
 
