@@ -1,0 +1,28 @@
+case,mesh_mm,nodes,elements,mode,frequency_hz,kind,knob_percent,hub_turn_percent
+moving_assembly,4.0,10404,6027,1,75.7846,torsion,99.99,92.95
+moving_assembly,4.0,10404,6027,2,126.1173,bending,0.81,
+moving_assembly,4.0,10404,6027,3,323.6438,arm swing,93.04,-44.12
+moving_assembly,4.0,10404,6027,4,1371.0610,bending,1.33,
+moving_assembly,4.0,10404,6027,5,2334.2090,bending,1.66,
+moving_assembly,4.0,10404,6027,6,3066.1630,bending,73.75,587.17
+moving_assembly,3.0,22089,13596,1,73.7065,torsion,99.99,93.21
+moving_assembly,3.0,22089,13596,2,126.0832,bending,0.78,
+moving_assembly,3.0,22089,13596,3,329.0335,arm swing,93.17,-49.22
+moving_assembly,3.0,22089,13596,4,1383.5550,bending,1.37,
+moving_assembly,3.0,22089,13596,5,2366.8880,bending,1.65,
+moving_assembly,3.0,22089,13596,6,3145.6530,bending,73.67,681.30
+moving_assembly,2.2,50377,32516,1,73.3682,torsion,99.99,92.99
+moving_assembly,2.2,50377,32516,2,123.9061,bending,0.77,
+moving_assembly,2.2,50377,32516,3,324.1087,arm swing,93.34,-48.55
+moving_assembly,2.2,50377,32516,4,1368.5470,bending,1.29,
+moving_assembly,2.2,50377,32516,5,2325.8660,bending,1.61,
+moving_assembly,2.2,50377,32516,6,3104.8670,bending,73.97,682.33
+frame_plate,5.0,8587,4166,1,4164.3300,plate,0.00,
+frame_plate,5.0,8587,4166,2,6634.2800,plate,0.00,
+frame_plate,5.0,8587,4166,3,6641.4180,plate,0.00,
+frame_plate,3.5,19608,10524,1,4124.1300,plate,0.00,
+frame_plate,3.5,19608,10524,2,6571.4290,plate,0.00,
+frame_plate,3.5,19608,10524,3,6573.4090,plate,0.00,
+frame_plate,2.5,45927,27188,1,4108.1770,plate,0.00,
+frame_plate,2.5,45927,27188,2,6550.1000,plate,0.00,
+frame_plate,2.5,45927,27188,3,6550.7040,plate,0.00,

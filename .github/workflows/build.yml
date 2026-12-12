@@ -40,5 +40,8 @@ jobs:
       - name: Static FEA, three load cases, mesh convergence
         run: python3 tools/static_fea.py --check
 
+      - name: Modal FEA, first three modes, separation check
+        run: python3 tools/modal_fea.py --check
+
       - name: Run the tests
         run: python3 -m unittest discover -s tests -v

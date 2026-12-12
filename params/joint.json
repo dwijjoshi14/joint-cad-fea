@@ -133,6 +133,21 @@
       "kind": "assumed",
       "source": "day 2, no stop feature is drawn; the clearance check covers a full turn, so any smaller range is inside it"
     },
+    "first_mode_hz": {
+      "value": 73.3682,
+      "kind": "measured",
+      "source": "day 4 modal FEA, tools/modal_fea.py, the moving body with the coupling clamp face fixed and the two bearing bores held radially, CalculiX 2.22 on the 32516 element mesh; mode 1 is a torsion mode of the handle on the shaft, the hub turning 93 percent as far as the knob"
+    },
+    "first_mode_from_day3_stiffness_hz": {
+      "value": 64.18,
+      "kind": "derived",
+      "source": "day 4, the same mode with a rigid handle: 1/(2 pi) times the square root of 95.31609 N m/rad over 0.000586112921 kg m2, which is the day 3 gauge of 35 mm; the hub grips the shaft from z 64, so the 25 mm gauge gives 75.94 Hz and the model sits at 73.37"
+    },
+    "first_mode_at_control_model_inertia_hz": {
+      "value": 145.06,
+      "kind": "derived",
+      "source": "day 4, the first mode scaled by the square root of 0.000586112921 over 0.000150, because a mode goes as one over the root of the inertia; this is what the control model's hand inertia would give, and the drawn handle is 3.91 times that"
+    },
     "anti_resonance_hz": {
       "value": 205.0,
       "kind": "derived",
