@@ -8,15 +8,17 @@ every mass, gap and inertia in this file comes out of that script.
 
 [![build](https://github.com/dwijjoshi14/joint-cad-fea/actions/workflows/build.yml/badge.svg)](https://github.com/dwijjoshi14/joint-cad-fea/actions/workflows/build.yml)
 
-**Status: day 4 of 6.** The five part files are built headless, exported to STEP
+**Status: day 5 of 6.** The five part files are built headless, exported to STEP
 and checked against a committed mass table. The assembly puts them in one frame,
 checks six mates and fifteen clearances over a full turn of the handle, writes
 the BOM, and puts the moving inertia against the number the control model
 assumes. Three static load cases are solved with CalculiX on three meshes each,
 and the mesh convergence is part of the output. The moving parts are then solved
 for their first six modes, and the first three are put against the 8.1 Hz loop
-and the 205 Hz anti resonance. There is no drawing and no print. Nothing here
-has been measured on a real part.
+and the 205 Hz anti resonance. Six A3 drawing sheets carry the datums, the fits
+and twenty ISO 1101 feature control frames, and two tolerance chains take the
+0.2 mm bracket gap and the 0.05 degree angle budget apart. Nothing here has been
+measured on a real part.
 
 ## Results, as measured
 
@@ -136,25 +138,70 @@ anti resonance is mode 2 at 123.91 Hz, 39.6 percent away, so the band is empty.
 The plate's own first mode is 4108 Hz, so a fixed base is a fair support for a
 73 Hz joint. The full tables are in `docs/modal_fea.md`.
 
+### Drawing and tolerance stack up
+
+From `python3 tools/make_drawing.py`, 2026-12-13. Six A3 sheets, third angle, ISO
+2768-m general tolerance, one datum scheme: A is the motor seat, B the 22 H7
+pilot bore, C the +X motor hole. Every dimension on a sheet is measured on the
+built solid, so the drawing and the part cannot disagree. 77 dimensions across
+the six sheets, and every fit string is checked against `params/joint.json`.
+
+| Sheet | Part | Fits and controls |
+| --- | --- | --- |
+| JC-100 | assembly | A, B, C, the z levels, the two chains |
+| JC-101 | mount_plate | 22 H7 pilot, 4 control frames |
+| JC-102 | bearing_housing | 17 H7 bore, section A-A, 4 control frames |
+| JC-103 | shaft | 6 h6, section B-B at a flat, 4 control frames |
+| JC-104 | handle | 6 H7 hub bore, 3 control frames |
+| JC-105 | encoder_bracket | 6.4 H8 foot hole, 4 control frames |
+
+From `python3 tools/stack_up.py`, 2026-12-13, the two chains the requirements
+need:
+
+| Chain | Case | Worst case, mm or deg | Verdict |
+| --- | --- | --- | --- |
+| 0.200 mm radial gap at the foot hole | as drawn | 0.2000 to 0.2150 | holds, margin 0 |
+| the same | two M3 in 3.4 holes | -0.1000 | does not hold |
+| the same | two dowels, 6.6 hole | 0.2660 | holds, margin 0.066 |
+| 0.050 deg at the handle | as drawn | sensor 18.5 mm off axis | does not hold |
+| the same | on axis, 12 bit | 0.0509 | over by 0.0009 |
+| the same | on axis, 14 bit | 0.0180 | holds |
+
+The 0.200 mm holds only because nothing locates the bracket in X and Y: the
+foot hole centres on the shaft and the two sizes give exactly 0.200 mm. Any
+fixing in the foot eats it. The angle chain cannot start until the sensor moves
+onto the joint axis, and 12 bit alone is 0.0009 degrees over the budget. Both
+are reported with the change that fixes them, and neither change is made,
+because each one moves the day 1 mass table. The full tables are in
+`docs/tolerance_stack_up.md` and `docs/gdt.md`.
+
 ## What is here
 
 ```
 cad/*.py               the five parts, built from primitives
 cad/assembly.py        the frame, the mates, the clearance pairs, the BOM
+cad/drawing.py         the A3 sheet builder, dimensions, datums, GD&T frames
+cad/sheets.py          the six sheets, drawn from measurements of the parts
 cad/step/*.step        the export, one file per part plus the assembly
 fea/mesh.py            gmsh meshing of a STEP part, and the node sets
 fea/modal.py           the CalculiX frequency step, and the reader for the modes
 tools/static_fea.py    three load cases on three meshes, solved with CalculiX
 tools/modal_fea.py     the moving body, six modes on three meshes, separation
+tools/make_drawing.py  measure the parts, draw six sheets, check every dimension
+tools/stack_up.py      the 0.2 mm gap and the 0.05 degree angle, worst case and RSS
 params/joint.json      every number with its source or its ASSUMED mark
 docs/requirements.md   envelope, load cases, stiffness, interfaces
 docs/assembly.md       the frame, the mate and clearance tables, what it found
 docs/static_fea.md     the models, the three cases, the convergence, what it found
 docs/modal_fea.md      the modal model, the modes, the separation, what it found
+docs/gdt.md            the datum scheme, the fits, the control frames, what it found
+docs/tolerance_stack_up.md  the two chains, the cases, the recommended changes
 docs/bom.csv           the bill of materials, written by the tool
 docs/clearances.csv    every mate and every clearance pair, written by the tool
 docs/fea.csv           every stress, movement and safety factor, written by the tool
 docs/modal.csv         every eigenfrequency and mode kind, written by the tool
+docs/dimensions.csv    every dimension on every sheet, written by the tool
+docs/stack_up.csv      every contributor and result in the two chains
 docs/mass_properties.csv  the committed table the build is checked against
 tools/export_step.py   rebuild, export, and check the parts, all headless
 tools/export_assembly.py  assemble, check the gaps, write the BOM and inertia
@@ -179,8 +226,12 @@ python3 tools/export_assembly.py check  # assemble and compare every gap
 export GMSH=/path/to/gmsh CCX=/path/to/ccx
 python3 tools/static_fea.py             # three load cases, three meshes each
 python3 tools/static_fea.py check       # same, and compare with the table
-python3 tools/modal_fea.py              # six modes, three meshes each
-python3 tools/modal_fea.py check        # same, and compare with the table
+python3 tools/modal_fea.py             # six modes, three meshes each
+python3 tools/modal_fea.py check       # same, and compare with the table
+python3 tools/make_drawing.py          # six A3 sheets, the dimension table
+python3 tools/make_drawing.py check    # same, and compare with the table
+python3 tools/stack_up.py              # the two chains, worst case and RSS
+python3 tools/stack_up.py check        # same, and compare with the table
 python3 -m unittest discover -s tests -v
 ```
 
@@ -198,15 +249,19 @@ the last two meshes, or more than 1 percent from the committed table. The modal
 run fails if the first mode is under 8.1 Hz, if a mode is inside 20 percent of
 205 Hz, or if a mode moves more than 5 percent.
 
-All four checks were given a fault on purpose and all four returned code 1: the
+All six checks were given a fault on purpose and all six returned code 1: the
 shaft volume raised 1 percent, the bracket foot hole cut to 6.36 mm, the
-committed shaft twist raised from 0.312579 to 0.350000 degrees, and the committed
-first mode raised from 73.37 to 77.00 Hz. Two of them printed
+committed shaft twist raised from 0.312579 to 0.350000 degrees, the committed
+first mode raised from 73.37 to 77.00 Hz, the pilot bore on JC-101 raised from
+22.000 to 22.021 mm, and the committed as-drawn gap raised from 0.200000 to
+0.210000 mm. Five of them printed the line that names the number:
 
 ```
 FAIL shaft to encoder_bracket clears only 0.180 mm, under 0.2 mm (shaft in the 6.4 mm bracket foot hole)
 FAIL shaft_clamp_torque twist_deg at 0.7 mm is 0.312579 against committed 0.350000
 FAIL moving_assembly mode 1 at 2.2 mm is 73.37 Hz against committed 77.00 Hz
+FAIL JC-101 mount_plate pilot_dia is 22.0000 against committed 22.0210
+FAIL result clearance_at_foot_hole as_drawn worst case minimum gap value is 0.200000 against committed 0.210000
 ```
 
 ## How the joint goes together
@@ -226,14 +281,23 @@ flat. The full frame, with every mate and every gap, is in `docs/assembly.md`.
 
 ## Limits, stated on purpose
 
-- The parts meet now, and the gaps are CAD distances. No tolerance, no print,
-  no measurement, so 0.200 mm is a design value and not a gap you can hold.
+- The parts meet now, and the gaps are CAD distances. The drawing carries
+  tolerances, but no part has been made or inspected, so 0.200 mm is a stack up
+  result and not a gap you can measure on a bracket.
+- The drawing is checked against the solid, not against a part. The check proves
+  the sheet agrees with the CAD, not that a machined part agrees with the sheet.
+- The stack up uses ISO 286 bands and design position tolerances. It has no
+  thermal term, no wear term and no assembly variation study.
+- Three shape changes are drawn as nonconformances and not made: the bracket
+  foot needs dowels and a 6.6 mm hole, the sensor needs to move onto the axis,
+  and the handle hub needs a clamp or a pin. Each one moves the mass table.
 - The motor and the coupling are reference envelopes at measured and assumed
   sizes. They are not the vendor model, and there is no motor on the bench.
 - The assembly found two problems in the encoder bracket: its foot has no
   fastening holes, and its sensor holes are 18.5 mm from the joint axis where
-  the magnet has to be. Both are shape changes that move the mass table, so
-  they are reported in `docs/assembly.md`, not fixed under it.
+  the magnet has to be. Day 5 confirms both on the drawing, adds the plain
+  handle hub as a third, and gives each one a number. All three are shape
+  changes that move the mass table, so they are reported, not fixed.
 - No fillets. They change the mass and the stress, and both are easier to add
   once the shape is fixed.
 - Masses and inertia are geometry times density. No part has been printed or
@@ -255,6 +319,7 @@ flat. The full frame, with every mate and every gap, is in `docs/assembly.md`.
 
 ## What I would add next
 
-Day 5: the drawing, the datums, the GD&T and the tolerance stack up. The stack
-up has to carry the 0.2 mm the shaft has in the bracket foot hole, and the
-0.05 degree angle error budget at the handle.
+Day 6: the report, the package, a PDF of the drawing set, and the portfolio
+notes. The report takes the seven checks and the findings into one document.
+The PDF needs a converter and a font that renders the GD&T glyphs, and the
+glyphs here are strokes, so it is a packaging step and not a new analysis.
