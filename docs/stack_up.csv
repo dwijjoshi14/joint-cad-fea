@@ -1,0 +1,42 @@
+kind,chain,case,contributor,nominal,band_minus,band_plus,sensitivity,value,verdict,note
+contributor,clearance_at_foot_hole,as_drawn,"shaft diameter, 6 h6",6.000000,-0.008000,0.000000,-0.500000,,,"a bigger shaft closes the gap, so half the diameter band reaches the gap"
+contributor,clearance_at_foot_hole,as_drawn,"foot hole, 6.4 H8",6.400000,0.000000,0.022000,0.500000,,,"a bigger hole opens the gap, so half the diameter band reaches the gap"
+contributor,clearance_at_foot_hole,as_drawn,bracket offset from the shaft axis,0.000000,0.000000,0.000000,-1.000000,,,"the foot has no fastening holes, so the hole centres on the shaft"
+result,clearance_at_foot_hole,as_drawn,worst case minimum gap,,,,,0.200000,holds,"0.2000 mm against the 0.2000 mm needed, margin 0.0000 mm; the foot is not fixed, so the hole centres on the shaft"
+result,clearance_at_foot_hole,as_drawn,worst case maximum gap,,,,,0.215000,holds,every contributor at the open end
+result,clearance_at_foot_hole,as_drawn,mean gap,,,,,0.207500,holds,middle of the worst case span
+result,clearance_at_foot_hole,as_drawn,RSS minimum gap,,,,,0.201648,holds,"mean minus the root sum square of the half bands; a hint, not the floor"
+result,clearance_at_foot_hole,as_drawn,RSS half band,,,,,0.005852,holds,root sum square of the half bands
+contributor,clearance_at_foot_hole,fixed_with_m3,"shaft diameter, 6 h6",6.000000,-0.008000,0.000000,-0.500000,,,"a bigger shaft closes the gap, so half the diameter band reaches the gap"
+contributor,clearance_at_foot_hole,fixed_with_m3,"foot hole, 6.4 H8",6.400000,0.000000,0.022000,0.500000,,,"a bigger hole opens the gap, so half the diameter band reaches the gap"
+contributor,clearance_at_foot_hole,fixed_with_m3,bracket offset from the shaft axis,0.000000,0.000000,0.000000,-1.000000,,,"the foot has no fastening holes, so the hole centres on the shaft"
+contributor,clearance_at_foot_hole,fixed_with_m3,"foot hole position, diameter 0.2",0.000000,-0.100000,0.100000,-1.000000,,,"position to the foot datums, if the foot is fixed"
+contributor,clearance_at_foot_hole,fixed_with_m3,"M3 clearance play, 3.4 hole on a 3.0 screw",0.000000,-0.200000,0.200000,-1.000000,,,a screw in a clearance hole does not locate the foot
+result,clearance_at_foot_hole,fixed_with_m3,worst case minimum gap,,,,,-0.100000,does not hold,"-0.1000 mm against the 0.2000 mm needed, short by 0.3000 mm; the foot fixed with two M3 in clearance holes"
+result,clearance_at_foot_hole,fixed_with_m3,worst case maximum gap,,,,,0.515000,does not hold,every contributor at the open end
+result,clearance_at_foot_hole,fixed_with_m3,mean gap,,,,,0.207500,does not hold,middle of the worst case span
+result,clearance_at_foot_hole,fixed_with_m3,RSS minimum gap,,,,,-0.016183,does not hold,"mean minus the root sum square of the half bands; a hint, not the floor"
+result,clearance_at_foot_hole,fixed_with_m3,RSS half band,,,,,0.223683,does not hold,root sum square of the half bands
+contributor,clearance_at_foot_hole,doweled_and_opened,"shaft diameter, 6 h6",6.000000,-0.008000,0.000000,-0.500000,,,"a bigger shaft closes the gap, so half the diameter band reaches the gap"
+contributor,clearance_at_foot_hole,doweled_and_opened,"foot hole, 6.6 H8",6.600000,0.000000,0.022000,0.500000,,,"the recommended change, which keeps 0.2 mm of gap after the other errors"
+contributor,clearance_at_foot_hole,doweled_and_opened,"dowel hole position, diameter 0.05",0.000000,-0.025000,0.025000,-1.000000,,,two 3 mm dowels locate the foot and the housing
+contributor,clearance_at_foot_hole,doweled_and_opened,"dowel fit play, 3.012 hole on a 2.994 pin",0.000000,-0.009000,0.009000,-1.000000,,,"3 H7 on 3 h6, radial play"
+result,clearance_at_foot_hole,doweled_and_opened,worst case minimum gap,,,,,0.266000,holds,"0.2660 mm against the 0.2000 mm needed, margin 0.0660 mm; the recommended change: dowels and a 6.6 mm hole"
+result,clearance_at_foot_hole,doweled_and_opened,worst case maximum gap,,,,,0.349000,holds,every contributor at the open end
+result,clearance_at_foot_hole,doweled_and_opened,mean gap,,,,,0.307500,holds,middle of the worst case span
+result,clearance_at_foot_hole,doweled_and_opened,RSS minimum gap,,,,,0.280292,holds,"mean minus the root sum square of the half bands; a hint, not the floor"
+result,clearance_at_foot_hole,doweled_and_opened,RSS half band,,,,,0.027208,holds,root sum square of the half bands
+result,angle_at_handle,as_drawn,sensor offset from the joint axis,,,,,18.500000,does not hold,the drawn bracket puts the sensor 18.5 mm from the joint axis; the limit is 0.5 mm
+result,angle_at_handle,as_drawn,"shaft twist at rated torque, reported not counted",,,,,0.156300,not counted,"3.13 times the budget; not counted, because the sensor measures the handle side, so this is compliance"
+contributor,angle_at_handle,sensor_on_axis_12_bit,"AS5600 quantisation, half a count",0.000000,-0.043945,0.043945,1.000000,,,"12 bit, 360 over 4096 counts, half a count either way"
+contributor,angle_at_handle,sensor_on_axis_12_bit,"bearing radial play, 37.0 mm lever",0.000000,-0.006968,0.006968,1.000000,,,0.0045 mm of radial play over 37.0 mm is 0.0070 deg
+contributor,angle_at_handle,sensor_on_axis_12_bit,clamp slip,0.000000,0.000000,0.000000,1.000000,,,day 3 holds 0.52 N m on the flat without slip
+result,angle_at_handle,sensor_on_axis_12_bit,worst case angle error,,,,,0.050914,does not hold,"0.0509 deg against the 0.0500 deg budget, over by 0.0009 deg; the sensor on the axis, AS5600 as drawn"
+result,angle_at_handle,sensor_on_axis_12_bit,RSS angle error,,,,,0.044494,does not hold,root sum square of the contributions
+result,angle_at_handle,sensor_on_axis_12_bit,"shaft twist at rated torque, reported not counted",,,,,0.156300,not counted,"3.13 times the budget; not counted, because the sensor measures the handle side, so this is compliance"
+contributor,angle_at_handle,sensor_on_axis_14_bit,"14 bit sensor, half a count",0.000000,-0.010986,0.010986,1.000000,,,a 14 bit sensor is 0.0220 deg per count
+contributor,angle_at_handle,sensor_on_axis_14_bit,"bearing radial play, 37.0 mm lever",0.000000,-0.006968,0.006968,1.000000,,,0.0045 mm of radial play over 37.0 mm is 0.0070 deg
+contributor,angle_at_handle,sensor_on_axis_14_bit,clamp slip,0.000000,0.000000,0.000000,1.000000,,,day 3 holds 0.52 N m on the flat without slip
+result,angle_at_handle,sensor_on_axis_14_bit,worst case angle error,,,,,0.017955,holds,"0.0180 deg against the 0.0500 deg budget, margin 0.0320 deg; the sensor on the axis, a 14 bit sensor"
+result,angle_at_handle,sensor_on_axis_14_bit,RSS angle error,,,,,0.013010,holds,root sum square of the contributions
+result,angle_at_handle,sensor_on_axis_14_bit,"shaft twist at rated torque, reported not counted",,,,,0.156300,not counted,"3.13 times the budget; not counted, because the sensor measures the handle side, so this is compliance"
