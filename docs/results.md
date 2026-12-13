@@ -369,3 +369,116 @@ With the table restored it returned code 0 and printed PASS.
   along +X.
 - It is not a test. The material is a datasheet, the geometry is CAD, and no part
   has been printed.
+
+## Day 5, 2026-12-13
+
+Tools: FreeCAD 1.0.2, revision 39319, and Python 3.12. Commands:
+`python3 tools/make_drawing.py` and `python3 tools/stack_up.py`. The sheets are
+A3, third angle, ISO 2768-m general tolerance. Every dimension on a sheet is a
+measurement of the built solid. The full text is in `docs/gdt.md` and
+`docs/tolerance_stack_up.md`.
+
+### The drawing set
+
+| Sheet | Part | Scale | Dimensions on the table |
+| --- | --- | --- | --- |
+| JC-100 | assembly | 1:1.5 | 18 |
+| JC-101 | mount_plate | 1:1.35 | 14 |
+| JC-102 | bearing_housing | 1:2 | 12 |
+| JC-103 | shaft | 1:2.2 | 10 |
+| JC-104 | handle | 1:1.5 | 11 |
+| JC-105 | encoder_bracket | 1:1.8 | 12 |
+
+77 rows in `docs/dimensions.csv`, each with a nominal, a tolerance where one
+applies, and a note. The sheets are drawn from the same measured numbers, so a
+bore that moves in `cad/` moves on the sheet and in the table in the same run.
+
+### The fits
+
+| Feature | Fit | Band, mm |
+| --- | --- | --- |
+| motor pilot in the plate | 22 H7 | +0.021 / 0 |
+| shaft | 6 h6 | 0 / -0.008 |
+| bearing bore in the housing | 17 H7 | +0.018 / 0 |
+| handle hub bore | 6 H7 | +0.012 / 0 |
+| foot hole in the bracket | 6.4 H8 | +0.022 / 0 |
+
+The bands are ISO 286 and they are recorded in `params/joint.json`. The check
+compares the text on the sheet with those values, so the drawing and the stack
+up cannot drift apart.
+
+### The two chains
+
+Chain 1 is the 0.200 mm radial gap between the shaft and the bracket foot hole,
+the tightest pair in the assembly.
+
+| Case | Worst case gap, mm | RSS minimum, mm | Verdict |
+| --- | --- | --- | --- |
+| as drawn | 0.2000 to 0.2150 | 0.2016 | holds, margin 0.0000 |
+| two M3 in 3.4 holes | -0.1000 to 0.5150 | -0.0162 | does not hold, short by 0.300 |
+| two dowels and a 6.6 hole | 0.2660 to 0.3490 | 0.2803 | holds, margin 0.066 |
+
+Chain 2 is the 0.050 degree angle at the handle.
+
+| Case | Value, deg | Verdict |
+| --- | --- | --- |
+| as drawn, sensor at 18.5 mm | offset 18.5 against a 0.5 limit | does not hold |
+| on axis, 12 bit | 0.043945 half count plus 0.006969 bearing play, 0.050914 | over by 0.0009 |
+| on axis, 14 bit | 0.010986 plus 0.006969, 0.017955 | holds, margin 0.032 |
+
+The shaft twist at rated torque is 0.1563 degrees, 3.1 times the budget. It is
+reported and not counted: the sensor sits on the handle side and reads the
+handle, so the twist is compliance and not a reading error.
+
+### The checks can fail
+
+The drawing check was given a pilot bore of 22.021 mm on JC-101. It returned
+code 1 and printed
+
+```
+FAIL JC-101 mount_plate pilot_dia is 22.0000 against committed 22.0210
+```
+
+The stack up check was given an as-drawn gap of 0.210000 mm. It returned code 1
+and printed
+
+```
+FAIL result clearance_at_foot_hole as_drawn worst case minimum gap value is 0.200000 against committed 0.210000
+```
+
+Both tables were restored and both checks returned code 0.
+
+### What day 5 found
+
+- The 0.200 mm at the bracket foot is a size result, not a tolerance result.
+  The 6.4 H8 hole on the 6 h6 shaft gives exactly 0.200 mm when the hole is
+  smallest and the shaft largest, and nothing locates the bracket in X and Y, so
+  the foot hole centres itself on the shaft. The margin is zero, and an M3
+  fixing in a 3.4 hole takes 0.100 mm of position and 0.200 mm of play out of it:
+  the worst case is -0.100 mm, an interference.
+- Two 3 mm dowels and a 6.6 mm foot hole give 0.266 mm worst case. That costs
+  0.0000165 kg of bracket mass, 0.12 percent, and it is a shape change, so it is
+  reported and not made.
+- The angle budget cannot be carried by the drawn bracket at all. The two
+  sensor holes are 18.5 mm from the joint axis and the AS5600 must be within
+  0.5 mm of it. With the sensor on the axis, 12 bit quantisation is 0.0509
+  degrees, 0.0009 over the budget, so the sensor alone uses 88 percent of it.
+  A 14 bit sensor reads 0.0180 degrees.
+- The handle hub bore is plain. The model has no clamp slit, no set screw and no
+  key, so the handle is not connected to the shaft in torque. The day 3 clamp
+  case assumed an M3 on the shaft flat, and no such feature is drawn.
+- The bearing bore is 17 H7 on a 17.000 bearing outside diameter, a 0.000 to
+  0.018 mm loose fit. That is the bearing creep risk in an aluminium housing,
+  and it now has a number.
+
+### What day 5 does not show
+
+- It does not show a made part. Every dimension is CAD, and the check compares
+  the sheet with the solid.
+- It does not show a thread, a surface finish, a heat treatment or a material
+  certificate. No tapped hole has a callout.
+- It does not show an inspection method, a gauge or a sampling plan.
+- The stack up has no thermal term, no wear term and no assembly variation
+  study. It is a drawing stack up, not a production capability study.
+- The three shape changes are still not made. The drawing marks them as
+  nonconformances, so the next step is a part revision and a new mass table.
