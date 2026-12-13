@@ -43,5 +43,10 @@ jobs:
       - name: Modal FEA, first three modes, separation check
         run: python3 tools/modal_fea.py --check
 
+      - name: Drawing, datums, GD&T, tolerance stack up
+        run: |
+          python3 tools/make_drawing.py --check
+          python3 tools/stack_up.py --check
+
       - name: Run the tests
         run: python3 -m unittest discover -s tests -v

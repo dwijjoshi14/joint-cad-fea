@@ -8,7 +8,7 @@ Six days. One commit per day, each one ends with a green build.
 | 2 | Assembly, mates, motion range, interference, BOM, moving inertia | done |
 | 3 | Static FEA, three load cases, mesh convergence | done |
 | 4 | Modal FEA, first three modes, separation check | done |
-| 5 | Drawing, datums, GD&T, tolerance stack up | not started |
+| 5 | Drawing, datums, GD&T, tolerance stack up | done |
 | 6 | Report, package, PDF drawing, portfolio notes | not started |
 
 ## Day 1, what it had to do
@@ -59,6 +59,37 @@ Six days. One commit per day, each one ends with a green build.
 - A test that the first mode is above the loop, that every reported mode is 20
   percent from the anti resonance, that every mode settles inside 5 percent, and
   that the first mode matches the day 3 stiffness.
+
+## Day 5, what it had to do
+
+- `cad/drawing.py`: an A3 sheet builder, six ISO 1101 glyphs, dimension lines,
+  datum triangles and feature control frames.
+- `cad/sheets.py`: the six sheets, built from measurements of the solid.
+- `tools/make_drawing.py`: measure every part, draw the six sheets from those
+  measurements, and check every dimension against the committed table and every
+  fit against `params/joint.json`.
+- `docs/gdt.md`: the datum scheme, the five fits, the twenty feature control
+  frames, and what the drawing found.
+- `tools/stack_up.py`: the 0.2 mm radial gap at the bracket foot hole and the
+  0.05 degree angle at the handle, each as a worst case and an RSS, with three
+  cases per chain.
+- `docs/tolerance_stack_up.md` and `docs/stack_up.csv`: the contributors, the
+  results and the recommended changes.
+- A test that the six sheets are closed SVG, that 77 dimensions are on the table
+  with a number, that the five fits are drawn, and that the bands match the
+  parameters.
+
+## Day 5, what it cut
+
+- No part is made. The drawing is checked against the solid, not against a part,
+  and no dimension has been inspected.
+- No surface finish, no heat treatment, no material certificate, no thread
+  callout and no inspection plan.
+- No assembly drawing with a bill of materials balloon set. JC-100 carries the
+  datums and the two chains, not every joint.
+- The three shape changes the drawing found are reported, not made: two dowels
+  and a 6.6 mm foot hole, the sensor moved onto the axis, and a clamp or a pin on
+  the handle hub. Each one moves the mass table.
 
 ## Day 4, what it cut
 
