@@ -1,0 +1,78 @@
+sheet,part,feature,nominal,tolerance,kind,note
+JC-101,mount_plate,plate_x,100,,dimension,overall
+JC-101,mount_plate,plate_y,100,,dimension,overall
+JC-101,mount_plate,plate_t,8,,dimension,overall
+JC-101,mount_plate,pilot_dia,22,H7 +0.021/0,tolerance,"datum B, locates the motor"
+JC-101,mount_plate,motor_hole_dia,2.7,,dimension,4 holes
+JC-101,mount_plate,motor_hole_circle,32,,dimension,bolt circle
+JC-101,mount_plate,standoff_spacing,40,,dimension,4 holes
+JC-101,mount_plate,standoff_hole_dia,4.5,,dimension,4 holes
+JC-101,mount_plate,frame_spacing,80,,dimension,4 holes
+JC-101,mount_plate,frame_hole_dia,5.5,,dimension,4 holes
+JC-101,mount_plate,flatness_A,0.05,,control,flatness of datum A
+JC-101,mount_plate,perp_B,0.02,Ø,control,perpendicularity of B to A
+JC-101,mount_plate,pos_motor_holes,0.2,Ø,control,position to A B C
+JC-101,mount_plate,pos_standoff_holes,0.3,Ø,control,position to A B
+JC-102,bearing_housing,block_x,50,,dimension,overall
+JC-102,bearing_housing,block_y,50,,dimension,overall
+JC-102,bearing_housing,block_z,18,,dimension,overall
+JC-102,bearing_housing,bore_dia,17,H7 +0.018/0,tolerance,"datum B, two bearings"
+JC-102,bearing_housing,bore_depth,12,,dimension,from the top face
+JC-102,bearing_housing,shoulder_dia,12.2,,dimension,clearance bore
+JC-102,bearing_housing,mount_spacing,40,,dimension,4 holes
+JC-102,bearing_housing,mount_hole_dia,4.5,,dimension,4 holes
+JC-102,bearing_housing,flatness_A,0.05,,control,flatness of datum A
+JC-102,bearing_housing,perp_B,0.02,Ø,control,perpendicularity of B to A
+JC-102,bearing_housing,parallel_top,0.05,,control,top face to A
+JC-102,bearing_housing,pos_mount_holes,0.3,Ø,control,position to A B
+JC-103,shaft,shaft_dia,6,h6 0/-0.008,tolerance,datum A
+JC-103,shaft,shaft_length,70,,dimension,overall
+JC-103,shaft,flat_across,5,,dimension,"both flats, coplanar"
+JC-103,shaft,flat_length,10,,dimension,each flat
+JC-103,shaft,flat_centre_1,15,,dimension,to the lower flat
+JC-103,shaft,clamp_distance,40,,dimension,flat centre to flat centre
+JC-103,shaft,cylindricity_A,0.008,,control,on datum A
+JC-103,shaft,runout_A,0.02,,control,total runout to A
+JC-103,shaft,parallel_flats,0.02,,control,both flats to A
+JC-103,shaft,pos_flat_C,0.05,,control,flat C to A B
+JC-104,handle,hub_dia,20,,dimension,overall
+JC-104,handle,hub_length,20,,dimension,overall
+JC-104,handle,bore_dia,6,H7 +0.012/0,tolerance,datum A
+JC-104,handle,arm_length,60,,dimension,hub axis to knob axis
+JC-104,handle,arm_width,20,,dimension,overall
+JC-104,handle,arm_thickness,10,,dimension,overall
+JC-104,handle,knob_dia,30,,dimension,overall
+JC-104,handle,knob_length,80,,dimension,overall
+JC-104,handle,cylindricity_A,0.008,,control,on datum A
+JC-104,handle,perp_B,0.05,,control,hub end face to A
+JC-104,handle,pos_arm,0.2,,control,arm to A B C
+JC-105,encoder_bracket,foot_x,40,,dimension,overall
+JC-105,encoder_bracket,foot_y,30,,dimension,overall
+JC-105,encoder_bracket,plate_t,3,,dimension,overall
+JC-105,encoder_bracket,leg_height,25,,dimension,overall
+JC-105,encoder_bracket,foot_hole_dia,6.4,H8 +0.022/0,tolerance,datum B
+JC-105,encoder_bracket,sensor_hole_dia,2.2,,dimension,2 holes
+JC-105,encoder_bracket,sensor_spacing,12,,dimension,2 holes
+JC-105,encoder_bracket,sensor_x,18.5,,dimension,"from datum B, nonconformance"
+JC-105,encoder_bracket,flatness_A,0.05,,control,flatness of datum A
+JC-105,encoder_bracket,perp_B,0.05,Ø,control,foot hole to A
+JC-105,encoder_bracket,perp_C,0.1,,control,leg face to A
+JC-105,encoder_bracket,pos_sensor_holes,0.2,Ø,control,position to A B C
+JC-100,assembly,overall_height,114,,dimension,plate face to knob top
+JC-100,assembly,z_plate,0,,dimension,"bottom face, z mm"
+JC-100,assembly,z_plate_top,8,,dimension,"top face, z mm"
+JC-100,assembly,z_housing,40,,dimension,"bottom face, z mm"
+JC-100,assembly,z_housing_top,58,,dimension,"top face, z mm"
+JC-100,assembly,z_bracket,40,,dimension,"bottom face, z mm"
+JC-100,assembly,z_bracket_top,65,,dimension,"top face, z mm"
+JC-100,assembly,z_shaft,19,,dimension,"bottom face, z mm"
+JC-100,assembly,z_shaft_top,89,,dimension,"top face, z mm"
+JC-100,assembly,z_coupling,9,,dimension,"bottom face, z mm"
+JC-100,assembly,z_coupling_top,39,,dimension,"top face, z mm"
+JC-100,assembly,z_handle_hub,64,,dimension,"bottom face, z mm"
+JC-100,assembly,z_handle_hub_top,84,,dimension,"top face, z mm"
+JC-100,assembly,z_knob,34,,dimension,"bottom face, z mm"
+JC-100,assembly,z_knob_top,114,,dimension,"top face, z mm"
+JC-100,assembly,gap_min,0.2,,result,chain 1 as drawn
+JC-100,assembly,gap_max,0.215,,result,chain 1 as drawn
+JC-100,assembly,sensor_x,18.5,,result,chain 2 as drawn

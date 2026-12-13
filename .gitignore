@@ -1,5 +1,6 @@
 __pycache__/
 cad/step/
+docs/drawing/
 fea/work/
 *.pyc
 FreeCAD.log
