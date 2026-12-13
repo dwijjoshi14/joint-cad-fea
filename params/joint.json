@@ -163,6 +163,66 @@
       "kind": "assumed",
       "source": "handoff section 5, the angle error budget the stack up is compared with"
     },
+    "rated_torque_nm": {
+      "value": 0.26,
+      "kind": "requirement",
+      "source": "docs/requirements.md, clamp preload case: no slip at 2 times the rated torque, 0.26 N m"
+    },
+    "shaft_twist_at_rated_torque_deg": {
+      "value": 0.1563,
+      "kind": "derived",
+      "source": "day 5, 0.26 N m over the day 3 95.31609 N m/rad, 0.002728 rad; this is the lag of the handle behind the motor at rated torque, not a sensor error"
+    },
+    "as5600_counts_per_turn": {
+      "value": 4096,
+      "kind": "datasheet",
+      "source": "AMS AS5600 datasheet, 12 bit output, 4096 counts per turn"
+    },
+    "as5600_angle_per_count_deg": {
+      "value": 0.087890625,
+      "kind": "derived",
+      "source": "360 divided by 4096, the AS5600 quantisation step; half a step is 0.043945 deg"
+    },
+    "sensor_axis_offset_max_mm": {
+      "value": 0.5,
+      "kind": "assumed",
+      "source": "day 5, the AS5600 must sit within 0.5 mm of the joint axis for a 6 mm diametric magnet; no datasheet figure was read for this, so it is a design assumption"
+    },
+    "shaft_diameter_6_h6_min_mm": {
+      "value": 5.992,
+      "kind": "derived",
+      "source": "ISO 286, 6 mm nominal, h6, IT6 8 micrometre, upper deviation 0"
+    },
+    "shaft_diameter_6_h6_max_mm": {
+      "value": 6.0,
+      "kind": "derived",
+      "source": "ISO 286, 6 mm nominal, h6, upper deviation 0"
+    },
+    "foot_hole_6_4_h8_min_mm": {
+      "value": 6.4,
+      "kind": "derived",
+      "source": "ISO 286, 6.4 mm nominal, H8, lower deviation 0"
+    },
+    "foot_hole_6_4_h8_max_mm": {
+      "value": 6.422,
+      "kind": "derived",
+      "source": "ISO 286, 6.4 mm nominal, H8, IT8 22 micrometre"
+    },
+    "pilot_bore_22_h7_max_mm": {
+      "value": 22.021,
+      "kind": "derived",
+      "source": "ISO 286, 22 mm nominal, H7, IT7 21 micrometre"
+    },
+    "bearing_bore_17_h7_max_mm": {
+      "value": 17.018,
+      "kind": "derived",
+      "source": "ISO 286, 17 mm nominal, H7, IT7 18 micrometre"
+    },
+    "hub_bore_6_h7_max_mm": {
+      "value": 6.012,
+      "kind": "derived",
+      "source": "ISO 286, 6 mm nominal, H7, IT7 12 micrometre"
+    },
     "bearing": {
       "value": "606, 6 x 17 x 6 mm, two per housing",
       "kind": "datasheet",
