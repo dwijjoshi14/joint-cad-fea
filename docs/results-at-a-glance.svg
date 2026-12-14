@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="96mm" viewBox="0 0 420 96" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="10.00" y="16.00" font-size="6.00" fill="#000000" text-anchor="start" font-weight="bold">joint-cad-fea: the four numbers that decide the joint</text>
+<text x="10.00" y="23.50" font-size="2.90" fill="#555555" text-anchor="start">FreeCAD 1.0.2, CalculiX 2.22, 2026-12-14.  Every number is read from docs/*.csv by tools/make_summary.py, so the picture cannot drift from the tables.</text>
+<text x="410.00" y="23.50" font-size="2.60" fill="#555555" text-anchor="end">bars to their scale, red marks the limit</text>
+<text x="12.00" y="39.20" font-size="3.30" fill="#000000" text-anchor="start">gap at the bracket foot hole</text>
+<line x1="176.00" y1="35.80" x2="318.00" y2="35.80" stroke="#555555" stroke-width="0.20"/>
+<rect x="176.00" y="36.00" width="71.00" height="4.00" fill="#000000"/>
+<line x1="247.00" y1="33.00" x2="247.00" y2="43.00" stroke="#b00020" stroke-width="0.40" stroke-dasharray="2,1.2"/>
+<text x="324.00" y="39.20" font-size="3.30" fill="#000000" text-anchor="start">0.2000 mm, needs 0.2000</text>
+<text x="410.00" y="39.20" font-size="3.30" fill="#000000" text-anchor="end">holds</text>
+<text x="12.00" y="53.20" font-size="3.30" fill="#000000" text-anchor="start">first mode, moving body</text>
+<line x1="176.00" y1="49.80" x2="318.00" y2="49.80" stroke="#555555" stroke-width="0.20"/>
+<rect x="176.00" y="50.00" width="88.30" height="4.00" fill="#000000"/>
+<line x1="219.00" y1="47.00" x2="219.00" y2="57.00" stroke="#b00020" stroke-width="0.40" stroke-dasharray="2,1.2"/>
+<text x="324.00" y="53.20" font-size="3.30" fill="#000000" text-anchor="start">73.37 Hz, needs 8.1</text>
+<text x="410.00" y="53.20" font-size="3.30" fill="#000000" text-anchor="end">holds</text>
+<text x="12.00" y="67.20" font-size="3.30" fill="#000000" text-anchor="start">moving mass, shaft and handle</text>
+<line x1="176.00" y1="63.80" x2="318.00" y2="63.80" stroke="#555555" stroke-width="0.20"/>
+<rect x="176.00" y="64.00" width="45.91" height="4.00" fill="#000000"/>
+<line x1="294.33" y1="61.00" x2="294.33" y2="71.00" stroke="#b00020" stroke-width="0.40" stroke-dasharray="2,1.2"/>
+<text x="324.00" y="67.20" font-size="3.30" fill="#000000" text-anchor="start">0.194 kg, limit 0.500</text>
+<text x="410.00" y="67.20" font-size="3.30" fill="#000000" text-anchor="end">holds</text>
+<text x="12.00" y="81.20" font-size="3.30" fill="#000000" text-anchor="start">angle error at the handle</text>
+<line x1="176.00" y1="77.80" x2="318.00" y2="77.80" stroke="#555555" stroke-width="0.20"/>
+<rect x="176.00" y="78.00" width="45.19" height="4.00" fill="#b00020"/>
+<line x1="220.38" y1="75.00" x2="220.38" y2="85.00" stroke="#b00020" stroke-width="0.40" stroke-dasharray="2,1.2"/>
+<text x="324.00" y="81.20" font-size="3.30" fill="#000000" text-anchor="start">0.0509 deg, budget 0.0500</text>
+<text x="410.00" y="81.20" font-size="3.30" fill="#b00020" text-anchor="end">does not hold</text>
+<line x1="10.00" y1="88.00" x2="410.00" y2="88.00" stroke="#555555" stroke-width="0.20"/>
+<text x="10.00" y="93.00" font-size="2.70" fill="#555555" text-anchor="start">Six A3 drawing sheets, three static load cases, six modes, two tolerance chains. 77 dimensions measured on the solid, 15 clearances over a full turn, 9 checks that fail on purpose when given a fault.</text>
+</svg>
