@@ -13,10 +13,12 @@ Run it with python3. It needs no FreeCAD and no third party package:
     python3 tools/make_pdf.py         # seven pages into docs/joint-drawing-set.pdf
     python3 tools/make_pdf.py --check # write it, then check the page count and the paper
 
-The PDF is build output: it is binary, and the repository carries its source, the
-SVG of every page and this writer. CI writes the PDF and uploads it with the
-package. The check fails if a page is not A3 landscape or if a page came out
-empty.
+The PDF is committed, so a reader with no CAD licence, no FreeCAD and no Python
+can open it. The sheets are its source: when a sheet moves, run this command
+again and commit the new PDF. The tests fail when the committed PDF is not the
+file this command builds. CI builds the PDF, compares it with the commit and
+uploads it with the package. The check fails if a page is not A3 landscape or if
+a page came out empty.
 """
 
 import argparse
