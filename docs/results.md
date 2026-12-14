@@ -494,9 +494,9 @@ Tools: Python 3.12 for the PDF, the summary page and the package, and FreeCAD
 
 `docs/joint-drawing-set.pdf`, 113 kB, seven pages, A3 landscape, vector strokes.
 It is written by `cad/pdf.py` from the SVG that `cad/drawing.py` produces, so it
-needs no converter, no cairo and no licence. It is build output and it is not
-committed, because a PDF is binary and the repository carries its source: the
-SVG of every page and the writer. CI writes it and uploads it.
+needs no converter, no cairo and no licence. It is committed, so a reader opens
+it without a build. CI rebuilds it on every push, checks that it is seven A3
+pages, and uploads it with the package.
 
 | Page | Sheet | Drawing ops |
 | --- | --- | --- |

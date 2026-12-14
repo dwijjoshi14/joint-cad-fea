@@ -200,11 +200,10 @@ From `python3 tools/make_summary.py`, `python3 tools/make_pdf.py` and
 
 The PDF is vector and it opens without FreeCAD and without a converter. It
 carries the six sheets and the summary page, and the check fails if a page is not
-A3 landscape or if a page comes out empty. Three of these are build output and
-they are not committed, because a PDF and a PNG are binary and the repository
-carries the source of both: the SVG of every page and the tools that write them.
-CI writes the PDF and the zip and uploads them under the name
-`joint-cad-fea-package` on the build page.
+A3 landscape or if a page comes out empty. The PDF is committed, so a reader
+opens it here and does not have to build it. The PNG and the zip are build
+output: CI writes them and uploads them under the name `joint-cad-fea-package`
+on the build page.
 
 The report is `docs/report.md`. It puts the fourteen requirements in one table
 with a verdict against each one, it lists the five changes the design still
@@ -243,7 +242,7 @@ docs/report.md         the report, the question, the verdicts, the five changes
 docs/portfolio.md      what the project shows, the demo, what not to claim
 docs/results-at-a-glance.svg  the banner, drawn from the tables, committed
 docs/results-summary.svg  build output: the summary page, six panels
-docs/joint-drawing-set.pdf  build output: six sheets and the summary, 7 pages
+docs/joint-drawing-set.pdf  the drawing set, committed, seven A3 pages
 docs/results-summary.png  build output: the summary page as a picture
 docs/bom.csv           the bill of materials, written by the tool
 docs/clearances.csv    every mate and every clearance pair, written by the tool

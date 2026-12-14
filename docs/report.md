@@ -299,8 +299,9 @@ PDF reads the SVG sheets.
 The artefacts to hand someone are:
 
 - [`joint-drawing-set.pdf`](joint-drawing-set.pdf), seven A3 pages: the six
-  sheets and the summary. It is build output, written in under a second by
-  `tools/make_pdf.py`, and CI uploads it.
+  sheets and the summary. It is committed, so it opens without a build.
+  `tools/make_pdf.py` rewrites it in under a second, and CI uploads it with the
+  package.
 - `docs/results-at-a-glance.svg`, the four numbers that decide the joint on one
   banner. It is committed, so the README shows it without a build.
 - `docs/joint-cad-fea-2026-12-14.zip`, written by `tools/package.py`, which holds

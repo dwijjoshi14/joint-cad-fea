@@ -72,7 +72,7 @@ Six days. One commit per day, each one ends with a green build.
   with the tables. The banner is committed and it is the picture in the README.
 - `tools/make_pdf.py`: seven A3 pages, the six sheets and the summary, written to
   `docs/joint-drawing-set.pdf` in under a second, so a reader needs no converter.
-  The PDF is build output; CI writes it and uploads it with the package.
+  The PDF is committed; CI rebuilds it and uploads it with the package.
 - `tools/package.py`: the report, the PDF, the sheets and every table in one
   deterministic zip, built from an explicit file list.
 - `docs/portfolio.md`: what the project shows, the two minute demo, the questions
@@ -89,10 +89,9 @@ Six days. One commit per day, each one ends with a green build.
   PDF, the picture, the report and the zip.
 - The zip is not committed and not signed. CI writes it and uploads it, and git
   already carries every file in it.
-- The PDF and the PNG are not committed either, because both are binary and the
-  repository carries their source: the banner is committed as SVG, which a browser
-  draws, the summary page is rebuilt from the tables, and the six part sheets are
-  rebuilt from the solids.
+- The PNG is not committed, because it is a second copy of the SVG page it is
+  drawn from. The summary page is rebuilt from the tables, and the six part
+  sheets are rebuilt from the solids.
 - The PDF uses the standard Helvetica font and not the DejaVu the SVG names, so a
   centred label can sit a fraction of a millimetre differently. The glyphs on the
   sheets are strokes, so the GD&T symbols do not depend on the font.
