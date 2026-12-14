@@ -5,6 +5,7 @@ the package is built from a list of files. Each test runs the command a reader
 runs, so a table that moves without the picture and the PDF moving fails here.
 """
 
+import hashlib
 import os
 import re
 import subprocess
@@ -78,6 +79,27 @@ class TestDrawingSetPdf(unittest.TestCase):
 
     def test_the_pdf_is_one_file_of_sheets_and_the_summary(self):
         self.assertGreater(os.path.getsize(PDF_PATH), 60000)
+
+    def test_the_committed_pdf_is_the_file_the_tool_builds(self):
+        result = run(PDF_TOOL)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        commit = subprocess.run(
+            ["git", "-c", "safe.directory=%s" % ROOT, "-C", ROOT,
+             "show", "HEAD:docs/joint-drawing-set.pdf"],
+            capture_output=True)
+        if commit.returncode != 0:
+            self.skipTest("no committed PDF to compare with")
+        with open(PDF_PATH, "rb") as handle:
+            built = handle.read()
+        advice = ("run python3 tools/make_pdf.py and commit "
+                  "docs/joint-drawing-set.pdf")
+        self.assertEqual(len(commit.stdout), len(built),
+                         "the committed PDF is %d bytes and the build is %d bytes: %s"
+                         % (len(commit.stdout), len(built), advice))
+        self.assertEqual(hashlib.sha256(commit.stdout).hexdigest(),
+                         hashlib.sha256(built).hexdigest(),
+                         "the committed PDF is not the file tools/make_pdf.py "
+                         "builds: %s" % advice)
 
 
 class TestPackage(unittest.TestCase):
