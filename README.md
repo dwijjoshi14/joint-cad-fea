@@ -8,8 +8,8 @@ every mass, gap and inertia in this file comes out of that script.
 
 [![build](https://github.com/dwijjoshi14/joint-cad-fea/actions/workflows/build.yml/badge.svg)](https://github.com/dwijjoshi14/joint-cad-fea/actions/workflows/build.yml)
 
-**Status: day 5 of 6.** The five part files are built headless, exported to STEP
-and checked against a committed mass table. The assembly puts them in one frame,
+**Status: day 6 of 6, complete.** The five part files are built headless,
+exported to STEP and checked against a committed mass table. The assembly puts them in one frame,
 checks six mates and fifteen clearances over a full turn of the handle, writes
 the BOM, and puts the moving inertia against the number the control model
 assumes. Three static load cases are solved with CalculiX on three meshes each,
@@ -17,8 +17,18 @@ and the mesh convergence is part of the output. The moving parts are then solved
 for their first six modes, and the first three are put against the 8.1 Hz loop
 and the 205 Hz anti resonance. Six A3 drawing sheets carry the datums, the fits
 and twenty ISO 1101 feature control frames, and two tolerance chains take the
-0.2 mm bracket gap and the 0.05 degree angle budget apart. Nothing here has been
+0.2 mm bracket gap and the 0.05 degree angle budget apart. The six sheets and a
+results summary page are one A3 PDF, [docs/joint-drawing-set.pdf](docs/joint-drawing-set.pdf),
+and the report is [docs/report.md](docs/report.md). Nothing here has been
 measured on a real part.
+
+<img src="docs/results-at-a-glance.svg" alt="the four numbers that decide the joint: the gap at the foot hole holds, the first mode holds, the moving mass holds, the angle error is over budget" width="100%">
+
+Every bar in that banner is read from a CSV table by `tools/make_summary.py`, so
+the picture cannot disagree with the tables. The banner is committed and GitHub
+draws it. The same tool draws a full A3 page with six panels, which is page 7 of
+the PDF; the PDF and a PNG of the page are build output, and `tools/make_pdf.py`
+writes the seven page set in under a second.
 
 ## Results, as measured
 
@@ -175,6 +185,33 @@ are reported with the change that fixes them, and neither change is made,
 because each one moves the day 1 mass table. The full tables are in
 `docs/tolerance_stack_up.md` and `docs/gdt.md`.
 
+### The report, the PDF and the package
+
+From `python3 tools/make_summary.py`, `python3 tools/make_pdf.py` and
+`python3 tools/package.py`, 2026-12-14:
+
+| Artefact | Command | Size |
+| --- | --- | --- |
+| `docs/joint-drawing-set.pdf` | `tools/make_pdf.py` | 7 A3 pages, 113 kB |
+| `docs/results-at-a-glance.svg` | `tools/make_summary.py` | the banner above, committed |
+| `docs/results-summary.svg` | `tools/make_summary.py` | one A3 page, 6 panels |
+| `docs/results-summary.png` | `tools/make_summary.py`, with Pillow | the same page, 2480 by 1754 |
+| `docs/joint-cad-fea-2026-12-14.zip` | `tools/package.py` | 56 files, 300 kB |
+
+The PDF is vector and it opens without FreeCAD and without a converter. It
+carries the six sheets and the summary page, and the check fails if a page is not
+A3 landscape or if a page comes out empty. Three of these are build output and
+they are not committed, because a PDF and a PNG are binary and the repository
+carries the source of both: the SVG of every page and the tools that write them.
+CI writes the PDF and the zip and uploads them under the name
+`joint-cad-fea-package` on the build page.
+
+The report is `docs/report.md`. It puts the fourteen requirements in one table
+with a verdict against each one, it lists the five changes the design still
+needs, and it names nine limits. Two requirements do not get a verdict: the
+1 mm knob movement, because the handle is not in the static model, and the clamp
+slip, because the drawn hub has no clamp feature.
+
 ## What is here
 
 ```
@@ -182,6 +219,8 @@ cad/*.py               the five parts, built from primitives
 cad/assembly.py        the frame, the mates, the clearance pairs, the BOM
 cad/drawing.py         the A3 sheet builder, dimensions, datums, GD&T frames
 cad/sheets.py          the six sheets, drawn from measurements of the parts
+cad/pdf.py             SVG to A3 PDF, vector, standard library only
+cad/summary.py         the results summary page, drawn from the CSV tables
 cad/step/*.step        the export, one file per part plus the assembly
 fea/mesh.py            gmsh meshing of a STEP part, and the node sets
 fea/modal.py           the CalculiX frequency step, and the reader for the modes
@@ -189,6 +228,9 @@ tools/static_fea.py    three load cases on three meshes, solved with CalculiX
 tools/modal_fea.py     the moving body, six modes on three meshes, separation
 tools/make_drawing.py  measure the parts, draw six sheets, check every dimension
 tools/stack_up.py      the 0.2 mm gap and the 0.05 degree angle, worst case and RSS
+tools/make_summary.py  draw the summary page from the tables, and check it
+tools/make_pdf.py      seven A3 pages, the six sheets and the summary
+tools/package.py       the released artefacts in one deterministic zip
 params/joint.json      every number with its source or its ASSUMED mark
 docs/requirements.md   envelope, load cases, stiffness, interfaces
 docs/assembly.md       the frame, the mate and clearance tables, what it found
@@ -196,6 +238,13 @@ docs/static_fea.md     the models, the three cases, the convergence, what it fou
 docs/modal_fea.md      the modal model, the modes, the separation, what it found
 docs/gdt.md            the datum scheme, the fits, the control frames, what it found
 docs/tolerance_stack_up.md  the two chains, the cases, the recommended changes
+docs/results.md        every result, with the date, the command and the commit
+docs/report.md         the report, the question, the verdicts, the five changes
+docs/portfolio.md      what the project shows, the demo, what not to claim
+docs/results-at-a-glance.svg  the banner, drawn from the tables, committed
+docs/results-summary.svg  build output: the summary page, six panels
+docs/joint-drawing-set.pdf  build output: six sheets and the summary, 7 pages
+docs/results-summary.png  build output: the summary page as a picture
 docs/bom.csv           the bill of materials, written by the tool
 docs/clearances.csv    every mate and every clearance pair, written by the tool
 docs/fea.csv           every stress, movement and safety factor, written by the tool
@@ -232,6 +281,9 @@ python3 tools/make_drawing.py          # six A3 sheets, the dimension table
 python3 tools/make_drawing.py check    # same, and compare with the table
 python3 tools/stack_up.py              # the two chains, worst case and RSS
 python3 tools/stack_up.py check        # same, and compare with the table
+python3 tools/make_summary.py          # the summary page, from the CSV tables
+python3 tools/make_pdf.py              # seven A3 pages into the drawing set PDF
+python3 tools/package.py               # the released artefacts in one zip
 python3 -m unittest discover -s tests -v
 ```
 
@@ -249,12 +301,14 @@ the last two meshes, or more than 1 percent from the committed table. The modal
 run fails if the first mode is under 8.1 Hz, if a mode is inside 20 percent of
 205 Hz, or if a mode moves more than 5 percent.
 
-All six checks were given a fault on purpose and all six returned code 1: the
+All nine checks were given a fault on purpose and all nine returned code 1: the
 shaft volume raised 1 percent, the bracket foot hole cut to 6.36 mm, the
 committed shaft twist raised from 0.312579 to 0.350000 degrees, the committed
 first mode raised from 73.37 to 77.00 Hz, the pilot bore on JC-101 raised from
-22.000 to 22.021 mm, and the committed as-drawn gap raised from 0.200000 to
-0.210000 mm. Five of them printed the line that names the number:
+22.000 to 22.021 mm, the committed as-drawn gap raised from 0.200000 to
+0.210000 mm, `first_mode_hz` raised to 75.0 Hz for the summary page, one sheet
+SVG removed for the PDF, and `docs/portfolio.md` removed for the package. Six of
+them printed the line that names the number:
 
 ```
 FAIL shaft to encoder_bracket clears only 0.180 mm, under 0.2 mm (shaft in the 6.4 mm bracket foot hole)
@@ -262,6 +316,7 @@ FAIL shaft_clamp_torque twist_deg at 0.7 mm is 0.312579 against committed 0.3500
 FAIL moving_assembly mode 1 at 2.2 mm is 73.37 Hz against committed 77.00 Hz
 FAIL JC-101 mount_plate pilot_dia is 22.0000 against committed 22.0210
 FAIL result clearance_at_foot_hole as_drawn worst case minimum gap value is 0.200000 against committed 0.210000
+FAIL first mode 73.37 Hz against the 75 Hz in params/joint.json
 ```
 
 ## How the joint goes together
@@ -281,6 +336,12 @@ flat. The full frame, with every mate and every gap, is in `docs/assembly.md`.
 
 ## Limits, stated on purpose
 
+- The PDF is drawn from the SVG with the standard Helvetica font, which a PDF
+  reader already has. Helvetica and DejaVu do not share glyph widths, so a
+  centred label in the PDF can sit a fraction of a millimetre from where the SVG
+  puts it. The number, the box and the arrow are the same.
+- The package is a zip of files that already exist, and it is build output. It
+  is not a signed release and it has no version number beyond the date.
 - The parts meet now, and the gaps are CAD distances. The drawing carries
   tolerances, but no part has been made or inspected, so 0.200 mm is a stack up
   result and not a gap you can measure on a bracket.
@@ -317,9 +378,14 @@ flat. The full frame, with every mate and every gap, is in `docs/assembly.md`.
 - FEA on a printed part is not FEA on the real part, and neither exists yet.
 - SolidWorks was not used. FreeCAD 1.0.2 built every file here.
 
-## What I would add next
+## What to do next
 
-Day 6: the report, the package, a PDF of the drawing set, and the portfolio
-notes. The report takes the seven checks and the findings into one document.
-The PDF needs a converter and a font that renders the GD&T glyphs, and the
-glyphs here are strokes, so it is a packaging step and not a new analysis.
+1. Make the five changes in section 5 of `docs/report.md`. The drawing already
+   marks three of them as nonconformances, and each one moves the mass table.
+2. Add a 0.5 mm fillet at each flat end on the shaft. The peak stress there is
+   the only number in the FEA that does not settle with the mesh.
+3. Put the handle in the static model and answer the 1 mm knob movement.
+4. Print one bracket and one handle, then measure the 6.4 mm foot hole and the
+   6 H7 hub bore. That is the first real measurement this project can get.
+5. Give P2 the drawn inertia, 0.000586 kg m2, and the drawn stiffness,
+   95.3 N m/rad, and let it re-check the loop with both.
