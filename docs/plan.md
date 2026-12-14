@@ -9,7 +9,7 @@ Six days. One commit per day, each one ends with a green build.
 | 3 | Static FEA, three load cases, mesh convergence | done |
 | 4 | Modal FEA, first three modes, separation check | done |
 | 5 | Drawing, datums, GD&T, tolerance stack up | done |
-| 6 | Report, package, PDF drawing, portfolio notes | not started |
+| 6 | Report, package, PDF drawing, portfolio notes | done |
 
 ## Day 1, what it had to do
 
@@ -59,6 +59,47 @@ Six days. One commit per day, each one ends with a green build.
 - A test that the first mode is above the loop, that every reported mode is 20
   percent from the anti resonance, that every mode settles inside 5 percent, and
   that the first mode matches the day 3 stiffness.
+
+## Day 6, what it had to do
+
+- `docs/report.md`: the question, one table of fourteen requirements with a
+  verdict against each, the results, the five changes the design still needs,
+  the nine limits, and the next five steps.
+- `cad/pdf.py`: a vector PDF writer for the A3 sheets, standard library only. It
+  reads the SVG the sheet kit writes and gives one A3 page per sheet.
+- `cad/summary.py` and `tools/make_summary.py`: one A3 page with six panels and a
+  short banner, every bar read from a CSV table, so the picture cannot disagree
+  with the tables. The banner is committed and it is the picture in the README.
+- `tools/make_pdf.py`: seven A3 pages, the six sheets and the summary, written to
+  `docs/joint-drawing-set.pdf` in under a second, so a reader needs no converter.
+  The PDF is build output; CI writes it and uploads it with the package.
+- `tools/package.py`: the report, the PDF, the sheets and every table in one
+  deterministic zip, built from an explicit file list.
+- `docs/portfolio.md`: what the project shows, the two minute demo, the questions
+  it invites, and what not to claim.
+- A test that the summary agrees with `params/joint.json`, that the PDF is seven
+  A3 pages, that the zip holds every file on the list, and that every link in the
+  report points at a file.
+
+## Day 6, what it cut
+
+- No new analysis. The report and the picture carry numbers that were already
+  measured, and no number moved on day 6.
+- No site and no hosted page. The deliverables are files in the repository: the
+  PDF, the picture, the report and the zip.
+- The zip is not committed and not signed. CI writes it and uploads it, and git
+  already carries every file in it.
+- The PDF and the PNG are not committed either, because both are binary and the
+  repository carries their source: the banner is committed as SVG, which a browser
+  draws, the summary page is rebuilt from the tables, and the six part sheets are
+  rebuilt from the solids.
+- The PDF uses the standard Helvetica font and not the DejaVu the SVG names, so a
+  centred label can sit a fraction of a millimetre differently. The glyphs on the
+  sheets are strokes, so the GD&T symbols do not depend on the font.
+- The PNG needs Pillow. Without it the SVG and the PDF are still written, and the
+  committed banner is what the README shows.
+- The portfolio notes are notes. They are not a case study and they have no
+  screenshots of a part, because there is no part.
 
 ## Day 5, what it had to do
 
