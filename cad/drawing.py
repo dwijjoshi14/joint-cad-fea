@@ -214,7 +214,7 @@ class Sheet:
 
     # -- the sheet frame -------------------------------------------------
 
-    def frame(self, note_lines=()):
+    def frame(self, note_lines=(), date="2026-12-13"):
         self.rect(MARGIN, MARGIN, PAPER_W - MARGIN, PAPER_H - MARGIN, width=0.6)
         # zone marks
         for index in range(8):
@@ -238,7 +238,7 @@ class Sheet:
                   anchor="start")
         self.text(bx0 + 2.0, by0 + 43.0, "Third angle.  ISO 2768-m general tolerance.",
                   size=2.5, anchor="start")
-        self.text(PAPER_W - MARGIN - 2.0, by0 + 35.0, "2026-12-13", size=2.8, anchor="end")
+        self.text(PAPER_W - MARGIN - 2.0, by0 + 35.0, date, size=2.8, anchor="end")
         self.text(PAPER_W - MARGIN - 2.0, by0 + 43.0, "D. Joshi", size=2.8, anchor="end")
         if note_lines:
             self.notes(bx0 + 2.0, by0 - 4.0, note_lines)
