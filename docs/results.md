@@ -248,7 +248,7 @@ covers the shaft cases, which do settle. The day 3 numbers did not change.
 - The shaft is 95.3 N m/rad in torsion. The control model's 250 N m/rad comes
   from G pi d^4 / (32 L) with the shear modulus of steel; in 6061-T6 the same
   formula gives 81.9 N m/rad. The drawn joint is about three times softer than
-  the model assumes, and day 4's first mode has to use the measured number.
+  the model assumes.
 - The sharp step where each flat ends carries the only serious stress: 17.7 MPa
   in push and 36.1 MPa in torsion, and it does not settle with the mesh. It
   needs a fillet before a drawing.
@@ -482,3 +482,117 @@ Both tables were restored and both checks returned code 0.
   study. It is a drawing stack up, not a production capability study.
 - The three shape changes are still not made. The drawing marks them as
   nonconformances, so the next step is a part revision and a new mass table.
+
+## Day 6, 2026-12-14
+
+Tools: Python 3.12 for the PDF, the summary page and the package, and FreeCAD
+1.0.2 for the six sheets those three read. Commands:
+`python3 tools/make_summary.py`, `python3 tools/make_pdf.py`,
+`python3 tools/package.py`. No new analysis, and no number moved on day 6.
+
+### The drawing set as one file
+
+`docs/joint-drawing-set.pdf`, 113 kB, seven pages, A3 landscape, vector strokes.
+It is written by `cad/pdf.py` from the SVG that `cad/drawing.py` produces, so it
+needs no converter, no cairo and no licence. It is build output and it is not
+committed, because a PDF is binary and the repository carries its source: the
+SVG of every page and the writer. CI writes it and uploads it.
+
+| Page | Sheet | Drawing ops |
+| --- | --- | --- |
+| 1 | JC-100 assembly | 112 |
+| 2 | JC-101 mount_plate | 166 |
+| 3 | JC-102 bearing_housing | 223 |
+| 4 | JC-103 shaft | 133 |
+| 5 | JC-104 handle | 129 |
+| 6 | JC-105 encoder_bracket | 145 |
+| 7 | JC-200 results summary | 232 |
+
+Method: the SVG subset is line, rect, circle, polygon and text, with one rotate
+transform on the vertical labels. The writer maps paper millimetres to PDF
+points at 1:1, keeps the strokes vector, and sets text in the standard Helvetica
+font, which every PDF reader has. Helvetica and DejaVu Sans do not share glyph
+widths, so a centred label can sit a fraction of a millimetre from where the SVG
+puts it. The GD&T symbols are strokes, so they do not depend on a font at all.
+
+### The results summary page
+
+One A3 page, six panels, drawn by `cad/summary.py` from `mass_properties.csv`,
+`clearances.csv`, `fea.csv`, `modal.csv` and `stack_up.csv`. The page is page 7
+of the PDF, and it is build output. The same tool draws a short banner,
+`docs/results-at-a-glance.svg`, which carries the four numbers that decide the
+joint and is committed as the picture at the top of `README.md`:
+
+| Bar | Value | Limit | Verdict |
+| --- | --- | --- | --- |
+| gap at the bracket foot hole | 0.2000 mm | 0.2000 mm | holds, margin 0 |
+| first mode, moving body | 73.37 Hz | above 8.1 Hz | holds |
+| moving mass, shaft and handle | 0.194 kg | under 0.500 kg | holds |
+| angle error at the handle | 0.0509 deg | 0.05 deg | does not hold |
+
+The numbers the six panel page draws:
+
+| Panel | What it shows | Number the panel carries |
+| --- | --- | --- |
+| mass | the five parts | total 0.521 kg, moving 0.194 kg against 0.5 kg |
+| clearance | fifteen pairs on a log axis | tightest 0.2000 mm against the 0.2 mm line |
+| static | three safety factors on a log axis | 2418, 27.8, 13.3 against the 2.0 line |
+| frequency | six modes and the plate | first mode 73.37 Hz against the 8.1 Hz line |
+| chain 1 | the gap at the foot hole | 0.2000, -0.1000, 0.2660 against 0.2 |
+| chain 2 | the angle at the handle | 0.0509, 0.0180 against 0.05 |
+
+The check ties both drawings to the parameters: the tightest clearance must be
+the `minimum_clearance_mm` in `params/joint.json`, the first mode must be the
+`first_mode_hz` there, the moving mass must be under 0.5 kg, and the page must
+carry fifteen clearance pairs. It also compares the banner with the committed
+one, so a table that moves without the picture moving fails there.
+
+### The package
+
+`docs/joint-cad-fea-2026-12-14.zip`, 300 kB, 56 files, or 57 when Pillow wrote
+the PNG: the report, the PDF, the six SVG sheets, the summary page, every CSV,
+every Markdown document, `params/joint.json`, and every Python file in `cad/`,
+`fea/`, `tools/` and `tests/`. It is built from an explicit file list, so the
+package stops when a file on the list does not exist. Two builds of the same tree
+are byte identical, and the test checks that.
+
+### The report
+
+`docs/report.md` puts fourteen requirements in one table with a verdict against
+each one, and two of them get no verdict: the 1 mm knob movement, because the
+handle is not in the static model, and the clamp slip, because the drawn hub has
+no clamp feature. It then lists the five changes the design still needs, with a
+cost for each, the nine limits, and the next five steps.
+
+### The checks can fail
+
+Every one of the nine checks was given a fault. The three new ones:
+
+```
+FAIL first mode 73.37 Hz against the 75 Hz in params/joint.json
+missing docs/drawing/JC-104_handle.svg
+missing docs/portfolio.md
+```
+
+Each returned code 1, and each returned code 0 after the file was put back.
+
+### What day 6 found
+
+- The PDF is a packaging step and not an analysis: the sheets it carries are the
+  day 5 sheets, and no dimension moved.
+- The picture shows how far chain 1 misses in one line: the bar for two M3 in
+  clearance holes passes through the zero line and stops at -0.1000 mm, half a
+  bar width on the wrong side of the 0.2 mm that the joint needs.
+- The package is 57 files and 300 kB, so the whole project fits in one download
+  that includes the tools that made it.
+
+### What day 6 does not show
+
+- It does not show a part. The PDF is a drawing of CAD, not of a machined bracket.
+- It does not show the sheets as they would print. No printer was run, and no
+  paper was used.
+- It does not show the PDF in a reader. The pages were checked for count, paper
+  size and content, and the same drawing ops were rendered to a PNG and looked at,
+  but no PDF viewer was opened in this build.
+- It does not show a site or a hosted page. The deliverables are files in the
+  repository.
