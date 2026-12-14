@@ -48,5 +48,17 @@ jobs:
           python3 tools/make_drawing.py --check
           python3 tools/stack_up.py --check
 
+      - name: Summary page, drawing set PDF, package
+        run: |
+          python3 tools/make_summary.py --check
+          python3 tools/make_pdf.py --check
+          python3 tools/package.py --check
+
+      - name: Keep the package
+        uses: actions/upload-artifact@v4
+        with:
+          name: joint-cad-fea-package
+          path: docs/joint-cad-fea-2026-12-14.zip
+
       - name: Run the tests
         run: python3 -m unittest discover -s tests -v
