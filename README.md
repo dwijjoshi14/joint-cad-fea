@@ -24,10 +24,11 @@ measured on a real part.
 
 ## Live demo
 
-There is no browser demo. The real CAD is built by FreeCAD scripts and checked in CalculiX FEA, which need desktop installs; the outputs are STEP files, the A3 PDF and the report. The story page keeps a 3D interactive model built in code from the measured interface dimensions and masses, labelled INTERACTIVE MODEL.
+[Run the live panel](https://dwijjoshi14.github.io/demos/haptic-joint/). It shows the joint body built in code from the repo dimensions, a stiffness and damping model turning under a sweeping hand torque, the force at the handle, and a simple plot of the repo's CalculiX static safety factors. Move Load scale to see the linear what if where shaft push and shaft clamp drop below safety factor 2. The standalone page is in [`demo/haptic-joint/`](demo/haptic-joint/).
 
-- **What is real:** the FreeCAD part scripts, CalculiX decks, assembly checks and drawing sheets in this repo. The commands are under How to run it below.
-- **What is simulated:** everything is a model. Nothing has been weighed or measured on a real part.
+- **What is real:** the FreeCAD part scripts, CalculiX decks, assembly checks and drawing sheets in this repo. The FEA plot uses the repo's static safety factors: yield 276 MPa, finest mesh. The commands are under How to run it below.
+- **What is simulated:** the 3D body and the handle torque are a live model built from repo dimensions and stiffness. Load scale is a linear what if, not a new FEA run. Nothing has been weighed or measured on a real part, and no part has been machined.
+- **How to run:** the CAD and FEA commands need FreeCAD and CalculiX desktop installs. The browser panel opens from the link above or from `demo/haptic-joint/index.html`; it loads Three.js from a CDN so it needs a network connection.
 
 Story page: https://dwijjoshi14.github.io/#/work/joint-cad-fea · Portfolio: https://dwijjoshi14.github.io/
 
