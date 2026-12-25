@@ -22,6 +22,15 @@ results summary page are one A3 PDF, [docs/joint-drawing-set.pdf](docs/joint-dra
 and the report is [docs/report.md](docs/report.md). Nothing here has been
 measured on a real part.
 
+## Live demo
+
+There is no browser demo. The real CAD is built by FreeCAD scripts and checked in CalculiX FEA, which need desktop installs; the outputs are STEP files, the A3 PDF and the report. The story page keeps a 3D interactive model built in code from the measured interface dimensions and masses, labelled INTERACTIVE MODEL.
+
+- **What is real:** the FreeCAD part scripts, CalculiX decks, assembly checks and drawing sheets in this repo. The commands are under How to run it below.
+- **What is simulated:** everything is a model. Nothing has been weighed or measured on a real part.
+
+Story page: https://dwijjoshi14.github.io/#/work/joint-cad-fea · Portfolio: https://dwijjoshi14.github.io/
+
 <img src="docs/results-at-a-glance.svg" alt="the four numbers that decide the joint: the gap at the foot hole holds, the first mode holds, the moving mass holds, the angle error is over budget" width="100%">
 
 Every bar in that banner is read from a CSV table by `tools/make_summary.py`, so
