@@ -1,4 +1,4 @@
-"""Day 5 drawing sheets. A3 landscape, third angle, SVG, units mm.
+"""Stage 5 drawing sheets. A3 landscape, third angle, SVG, units mm.
 
 Every dimension on a sheet is a number measured on the built solid, passed in
 by tools/make_drawing.py. Nothing here types a size that a part script owns, so

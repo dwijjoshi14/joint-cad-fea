@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Day 5 tolerance stack up: the 0.2 mm at the bracket foot hole, and the 0.05
+"""Stage 5 tolerance stack up: the 0.2 mm at the bracket foot hole, and the 0.05
 degree angle budget at the handle.
 
 Two chains, and for each chain the cases that matter:
@@ -255,7 +255,7 @@ def angle_cases(values):
         0.0,
         0.0,
         1.0,
-        "day 3 holds 0.52 N m on the flat without slip",
+        "stage 3 holds 0.52 N m on the flat without slip",
     )
     fine_step = 360.0 / 16384.0
     fine = part(

@@ -1,4 +1,4 @@
-"""Day 4 tests: the first modes, the two separation rules, and the inertia.
+"""Stage 4 tests: the first modes, the two separation rules, and the inertia.
 
 The heavy run is the modal check step in the build. These tests read the table it
 writes, so they fail if a mesh refinement, a support or a material change moves
@@ -109,7 +109,7 @@ class TestModalFEA(unittest.TestCase):
             text = handle.read()
         for heading in (
             "The first three modes",
-            "The first mode against the day 3 stiffness",
+            "The first mode against the stage 3 stiffness",
             "Separation",
             "The inertia reading",
             "Mesh convergence",
@@ -125,7 +125,7 @@ class TestInertiaReading(unittest.TestCase):
     def test_the_first_mode_is_recorded_with_a_source(self):
         entry = self.values["first_mode_hz"]
         self.assertEqual(entry["kind"], "measured")
-        self.assertIn("day 4", entry["source"])
+        self.assertIn("stage 4", entry["source"])
         # With the control model's 0.00015 kg m2 the same model sits near
         # 145 Hz, so the drawn mass has to put the recorded mode well under it.
         self.assertLess(entry["value"], 100.0)

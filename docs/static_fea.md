@@ -1,6 +1,6 @@
 # Static FEA
 
-Day 3 loads the mount plate and the shaft with the three cases in
+Stage 3 loads the mount plate and the shaft with the three cases in
 `docs/requirements.md` and solves each one on three meshes. Every number below
 comes from
 
@@ -155,7 +155,7 @@ and the safety factor that follows from it are reported as bounds and compared
 at 10 percent. That still catches a change of load, material or boundary
 condition. The shaft cases do settle, and they are compared at 1 percent.
 
-## What day 3 found
+## What stage 3 found
 
 1. All three load cases pass with a wide margin. The plate is 2418 times the
    yield strength, the shaft in push is 27.8 times and the shaft in torsion is
@@ -166,13 +166,13 @@ condition. The shaft cases do settle, and they are compared at 1 percent.
 3. The shaft is three times softer in torsion than the control model assumes.
    The model applies G pi d^4 / (32 L) with G 79.3 GPa, which is steel. The
    drawn shaft is 6061-T6 at 25.9 GPa, and the formula gives 81.9 N m/rad
-   instead of 250. The run measures 95.3 N m/rad over a 35 mm gauge. Day 4 needs
+   instead of 250. The run measures 95.3 N m/rad over a 35 mm gauge. Stage 4 needs
    this number, because it sets the first mode.
 4. The sharp steps where the two flats end are the only places that show a
    serious stress: 17.7 MPa in push and 36.1 MPa in torsion. They do not settle
    with the mesh. No fillet is drawn, so these edges need one before a drawing.
 
-## What day 3 does not show
+## What stage 3 does not show
 
 - It does not show fatigue. Every load case is one static application.
 - It does not show a bolted joint. The frame screws are fixed nodes and the

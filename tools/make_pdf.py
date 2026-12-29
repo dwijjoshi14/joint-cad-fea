@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Day 6: turn the sheets into one PDF drawing set, one A3 page per sheet.
+"""Stage 6: turn the sheets into one PDF drawing set, one A3 page per sheet.
 
 The six part sheets are drawn by tools/make_drawing.py and the summary page by
 tools/make_summary.py, all as SVG. This script reads that SVG back and writes

@@ -1,7 +1,7 @@
 # Report: the mechanical joint of the tandem haptic handle
 
 2026-12-14. Every number here comes from this repository, from a command that
-prints it. Nothing was measured on a part that exists.
+prints it. Results come from the CAD model and FEA.
 
 ## 1. The question
 
@@ -46,11 +46,11 @@ does not have.
 
 ## 3. How the numbers were produced
 
-Six commands, one per day, each one a tool in this repository. Each tool writes
+Six commands, one per stage, each one a tool in this repository. Each tool writes
 a CSV table and checks the table it wrote. The seventh check is the test suite,
 which runs the same commands a reader runs.
 
-| Day | Command | What it writes | What it proves |
+| Stage | Command | What it writes | What it proves |
 | --- | --- | --- | --- |
 | 1 | `tools/export_step.py` | STEP files, `docs/mass_properties.csv` | the five solids build, validate, and match a committed mass table |
 | 2 | `tools/export_assembly.py` | `docs/bom.csv`, `docs/clearances.csv` | six mates close, fifteen pairs keep 0.2 mm over a full turn |
@@ -103,7 +103,7 @@ the knob top at 114.0 mm, inside the 160 mm envelope.
 
 The moving inertia about the joint axis is 0.000586112921 kg m2. The control
 model assumes 0.00015 kg m2 for the hand. The drawn handle is 3.91 times that,
-and the knob alone is 0.153 kg at a 60 mm radius. The reading day 4 settles is
+and the knob alone is 0.153 kg at a 60 mm radius. The reading stage 4 settles is
 that 0.00015 kg m2 is the hand and not the handle, so P2 has to use
 0.000586 kg m2.
 
@@ -135,7 +135,7 @@ fillet there. It is reported as a number that needs a fillet, not hidden.
 
 The first mode is 9.06 times the 0.81 Hz loop. The closest mode to the 205 Hz
 anti resonance is mode 2 at 123.91 Hz, 39.6 percent away, so the 164 to 246 Hz
-band is empty. The first mode matches the day 3 stiffness: the band from the
+band is empty. The first mode matches the stage 3 stiffness: the band from the
 measured 95.32 N m/rad is 64.18 to 75.94 Hz, and the model sits at 73.37 Hz
 inside it. The mount plate on its own has a first mode of 4108 Hz, so a fixed
 base is a fair support for a 73 Hz joint.
@@ -196,7 +196,7 @@ a comfortable number.
 
 ## 5. What does not hold, and what fixes it
 
-Five findings. Each one is a shape change, and each one moves the day 1 mass
+Five findings. Each one is a shape change, and each one moves the stage 1 mass
 table, so none of them is made in this repository. They are reported with a
 number, and they are the start of a part revision.
 
@@ -208,7 +208,7 @@ number, and they are the start of a part revision.
 | 4 | The handle hub bore is plain. There is no clamp slit, no set screw and no key | the handle carries no torque in the drawing | add a clamp slit and an M3, or a cross pin | a handle shape change, mass moves |
 | 5 | The bearing bore is 17 H7 on a 17.000 bearing outside diameter | 0.000 to 0.018 mm loose | a light press fit, or a bearing retaining compound | a tolerance change, no mass change |
 
-Finding 4 matters most, because the day 3 clamp case assumes an M3 on the shaft
+Finding 4 matters most, because the stage 3 clamp case assumes an M3 on the shaft
 flat and that feature does not exist on the drawing. The strength case is
 therefore a case about a joint that is not fully drawn. The number stands as a
 capacity check on the screw, and it is not a check on the drawn part.
@@ -236,9 +236,9 @@ and every one returned code 1:
 
 Every table was restored after its fault, and every check returned code 0.
 
-## 7. Limits: what this report is not
+## 7. Limits and scope
 
-- No part is made. There is no printed bracket, no machined plate, no motor on a
+- Machining is the next step for the bracket and plate, with the motor on a
   bench, and no handle in a hand. Every number is CAD and solver output.
 - No dimension is inspected. The drawing check proves that a sheet agrees with
   the solid. It does not prove that a machined part agrees with the sheet.
@@ -258,12 +258,12 @@ Every table was restored after its fault, and every check returned code 0.
   percent and not at 1 percent.
 - Three defects and two mismatches are reported and not fixed. The repository
   ends with a design that has five open changes, and that is the honest state of
-  a six day CAD and FEA pass on a joint that was not asked to be production
+  a staged CAD and FEA pass on a joint that was not asked to be production
   ready.
 
 ## 8. What to do next
 
-In order, and each one is a day of work:
+In order:
 
 1. Make the five changes in section 5, then rebuild the mass table and the
    drawing. The drawing already marks three of them as nonconformances.

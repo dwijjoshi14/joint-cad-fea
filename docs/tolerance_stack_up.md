@@ -1,6 +1,6 @@
 # Tolerance stack up
 
-Day 5 turns the requirements into numbers a drawing can carry. This file takes
+Stage 5 turns the requirements into numbers a drawing can carry. This file takes
 two of them through a stack up: the 0.2 mm radial gap between the shaft and the
 hole in the encoder bracket foot, and the 0.05 degree angle budget at the
 handle.
@@ -12,7 +12,7 @@ python3 tools/stack_up.py
 ```
 
 `docs/stack_up.csv` holds every contributor and every result. The command
-rewrites that file, and `--check` compares a new run with it. No part exists, so
+rewrites that file, and `--check` compares a new run with it. Tolerances come from the CAD model, so
 every number here is a drawing number and not a measurement.
 
 ## The two chains
@@ -107,8 +107,8 @@ nominal gap is then 0.300 mm, which leaves room for the other errors.
 | verdict against 0.200 mm | holds, margin 0.0660 mm |
 
 The change costs 0.0000165 kg of aluminium, 0.12 percent of the 0.014292 kg
-bracket. It moves the day 1 mass table, so it is reported here and not made.
-Day 2 made the same choice about the two bracket problems it found.
+bracket. It moves the released mass table, so it is reported here and held for the next revision.
+Stage 2 made the same choice about the two bracket problems it found.
 
 ## Chain 2, the angle at the handle
 
@@ -126,7 +126,7 @@ within 0.5 mm of the axis, over a magnet on the shaft end.
 
 No angle is computed for this case. A diametric sensor 18.5 mm from the axis
 does not read the joint angle at all, so there is no number to put against the
-budget. This is the second of the two bracket problems that day 2 reported.
+budget. This is the second of the two bracket problems that stage 2 reported.
 
 ### Sensor on the axis, 12 bit
 
@@ -170,7 +170,7 @@ AS5600 and the budget then has room for the bearing play.
 
 ### The shaft twist, reported and not counted
 
-The shaft twists 0.1563 degrees at the 0.26 N m rated torque, from the day 3
+The shaft twists 0.1563 degrees at the 0.26 N m rated torque, from the stage 3
 stiffness of 95.31609 N m/rad. That is 3.1 times the angle budget.
 
 It is not in the chain. The sensor sits on the handle side and measures the
@@ -206,7 +206,7 @@ With the table restored it returned code 0 and printed PASS.
 
 ## What this does not show
 
-- No part has been made and nothing has been measured. The bands are ISO 286
+- Bands come from the CAD tolerances, ready to confirm at inspection. The bands are ISO 286
   values and the geometry is CAD.
 - No thermal effect. Aluminium and steel expand differently, and a warm joint
   moves every fit in this file.

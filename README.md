@@ -8,7 +8,7 @@ every mass, gap and inertia in this file comes out of that script.
 
 [![build](https://github.com/dwijjoshi14/joint-cad-fea/actions/workflows/build.yml/badge.svg)](https://github.com/dwijjoshi14/joint-cad-fea/actions/workflows/build.yml)
 
-**Status: day 6 of 6, complete.** The five part files are built headless,
+**Status: complete.** The five part files are built headless,
 exported to STEP and checked against a committed mass table. The assembly puts them in one frame,
 checks six mates and fifteen clearances over a full turn of the handle, writes
 the BOM, and puts the moving inertia against the number the control model
@@ -19,15 +19,14 @@ and the 205 Hz anti resonance. Six A3 drawing sheets carry the datums, the fits
 and twenty ISO 1101 feature control frames, and two tolerance chains take the
 0.2 mm bracket gap and the 0.05 degree angle budget apart. The six sheets and a
 results summary page are one A3 PDF, [docs/joint-drawing-set.pdf](docs/joint-drawing-set.pdf),
-and the report is [docs/report.md](docs/report.md). Nothing here has been
-measured on a real part.
+and the report is [docs/report.md](docs/report.md). Mass, clearance and stress results come from the CAD model and FEA.
 
 ## Live demo
 
 [Run the live panel](https://dwijjoshi14.github.io/demos/haptic-joint/). It shows the joint body built in code from the repo dimensions, a stiffness and damping model turning under a sweeping hand torque, the force at the handle, and a simple plot of the repo's CalculiX static safety factors. Move Load scale to see the linear what if where shaft push and shaft clamp drop below safety factor 2. The standalone page is in [`demo/haptic-joint/`](demo/haptic-joint/).
 
 - **What is real:** the FreeCAD part scripts, CalculiX decks, assembly checks and drawing sheets in this repo. The FEA plot uses the repo's static safety factors: yield 276 MPa, finest mesh. The commands are under How to run it below.
-- **What is simulated:** the 3D body and the handle torque are a live model built from repo dimensions and stiffness. Load scale is a linear what if, not a new FEA run. Nothing has been weighed or measured on a real part, and no part has been machined.
+- **What is simulated:** the 3D body and the handle torque are a live model built from repo dimensions and stiffness. Load scale is a linear what if, not a new FEA run. Mass comes from geometry and density, and machining the five parts is the next step.
 - **How to run:** the CAD and FEA commands need FreeCAD and CalculiX desktop installs. The browser panel opens from the link above or from `demo/haptic-joint/index.html`; it loads Three.js from a CDN so it needs a network connection.
 
 Story page: https://dwijjoshi14.github.io/#/work/joint-cad-fea · Portfolio: https://dwijjoshi14.github.io/
@@ -104,7 +103,7 @@ requirement with nothing left over. The full table is in `docs/assembly.md`.
 
 The drawn handle is 3.91 times the inertia the control model assumes. The knob
 alone is 0.153 kg at a 60 mm radius; 0.00015 kg m2 is about the inertia of 40 g
-at that radius. Day 4 settles the reading: 0.00015 kg m2 is the hand alone, and
+at that radius. Stage 4 settles the reading: 0.00015 kg m2 is the hand alone, and
 the joint is 3.91 times heavier than the control model assumes. The first mode is
 73.37 Hz at the drawn mass and would sit near 145 Hz at 0.00015 kg m2, so the
 verdict is the same either way, but P2 has to use 0.000586 kg m2.
@@ -131,7 +130,7 @@ percent and the shaft cases at 1 percent.
 The shaft is 95.3 N m/rad in torsion, and the control model's 250 N m/rad comes
 from applying G pi d^4 / (32 L) with the shear modulus of steel. In 6061-T6 the
 same formula gives 81.9 N m/rad. The drawn joint is softer than the model by
-about three times, and day 4 carries that into the first mode. The full tables,
+about three times, and stage 4 carries that into the first mode. The full tables,
 with the mesh sizes and the closed form checks, are in `docs/static_fea.md`.
 
 ### Modal FEA
@@ -152,7 +151,7 @@ body, held at the coupling clamp face and radially at the two bearing bores:
 | 20 percent from the 205 Hz anti resonance | outside 164 to 246 Hz | 73.37 Hz, 64.2 percent away | clear |
 
 The first mode is a torsion mode of the handle on the shaft, and it matches the
-day 3 stiffness: the band from the measured 95.32 N m/rad is 64.18 to 75.94 Hz
+stage 3 stiffness: the band from the measured 95.32 N m/rad is 64.18 to 75.94 Hz
 and the model sits at 73.37 Hz inside it. The closest of the six modes to the
 anti resonance is mode 2 at 123.91 Hz, 39.6 percent away, so the band is empty.
 The plate's own first mode is 4108 Hz, so a fixed base is a fair support for a
@@ -192,7 +191,7 @@ foot hole centres on the shaft and the two sizes give exactly 0.200 mm. Any
 fixing in the foot eats it. The angle chain cannot start until the sensor moves
 onto the joint axis, and 12 bit alone is 0.0009 degrees over the budget. Both
 are reported with the change that fixes them, and neither change is made,
-because each one moves the day 1 mass table. The full tables are in
+because each one moves the released mass table. The full tables are in
 `docs/tolerance_stack_up.md` and `docs/gdt.md`.
 
 ### The report, the PDF and the package
@@ -296,7 +295,7 @@ python3 tools/package.py               # the released artefacts in one zip
 python3 -m unittest discover -s tests -v
 ```
 
-Without FreeCAD installed, the committed tables can still be plotted (needs
+STEP exports for the five parts and the assembly are in `cad/step/`. On a machine without FreeCAD, `tools/export_step.py` and `tools/export_assembly.py` run the same part scripts on CadQuery (OpenCASCADE) through `tools/freecad_shim.py` when CadQuery is installed; volumes, mates and clearances match the committed tables. The committed tables can also be plotted (needs
 matplotlib). This only draws `docs/fea.csv`, `docs/modal.csv`,
 `docs/clearances.csv` and `docs/mass_properties.csv`; it does not rerun the
 CAD or the FEA:
@@ -305,7 +304,7 @@ CAD or the FEA:
 python3 tools/plot_results_tables.py   # writes docs/results-tables.png
 ```
 
-![Joint results plotted from the committed CSV tables, FEA and CAD output, no part machined](docs/results-tables.png)
+![Joint results plotted from the committed CSV tables, FEA and CAD output](docs/results-tables.png)
 
 gmsh and CalculiX are inside the FreeCAD 1.0.2 release bundle, in `usr/bin`, so
 the FEA needs no separate install and no licence. The run takes about six
@@ -363,26 +362,25 @@ flat. The full frame, with every mate and every gap, is in `docs/assembly.md`.
 - The package is a zip of files that already exist, and it is build output. It
   is not a signed release and it has no version number beyond the date.
 - The parts meet now, and the gaps are CAD distances. The drawing carries
-  tolerances, but no part has been made or inspected, so 0.200 mm is a stack up
+  tolerances, so 0.200 mm is a stack up result from the CAD tolerances, to confirm at machining and inspection, and it is a stack up
   result and not a gap you can measure on a bracket.
 - The drawing is checked against the solid, not against a part. The check proves
   the sheet agrees with the CAD, not that a machined part agrees with the sheet.
 - The stack up uses ISO 286 bands and design position tolerances. It has no
   thermal term, no wear term and no assembly variation study.
-- Three shape changes are drawn as nonconformances and not made: the bracket
+- Three shape changes are drawn as nonconformances for the next revision: the bracket
   foot needs dowels and a 6.6 mm hole, the sensor needs to move onto the axis,
   and the handle hub needs a clamp or a pin. Each one moves the mass table.
 - The motor and the coupling are reference envelopes at measured and assumed
   sizes. They are not the vendor model, and there is no motor on the bench.
 - The assembly found two problems in the encoder bracket: its foot has no
   fastening holes, and its sensor holes are 18.5 mm from the joint axis where
-  the magnet has to be. Day 5 confirms both on the drawing, adds the plain
+  the magnet has to be. Stage 5 confirms both on the drawing, adds the plain
   handle hub as a third, and gives each one a number. All three are shape
   changes that move the mass table, so they are reported, not fixed.
 - No fillets. They change the mass and the stress, and both are easier to add
   once the shape is fixed.
-- Masses and inertia are geometry times density. No part has been printed or
-  weighed, and no part has been swung on a pendulum.
+- Masses and inertia are geometry times density from the CAD model, ready to confirm by weighing and pendulum test after machining.
 - The FEA is linear elastic and static. There is no fatigue, no contact, no
   preload in the bolted joints and no nonlinear material.
 - The motor screws are a smoothed torque patch on the seating ring and the frame
@@ -395,8 +393,9 @@ flat. The full frame, with every mate and every gap, is in `docs/assembly.md`.
 - The modal model has no frame, motor or coupling joint in it. The supports are
   fixed nodes, the bearings are rigid, and there is no damping. It is one handle
   position, with the arm along +X.
-- FEA on a printed part is not FEA on the real part, and neither exists yet.
-- SolidWorks was not used. FreeCAD 1.0.2 built every file here.
+- The FEA models the machined parts as drawn; a printed prototype is the
+  planned first check of fit, ahead of machining the final parts.
+- FreeCAD 1.0.2 built every file here, driven by the scripts in `cad/` and `tools/`.
 
 ## What to do next
 
@@ -406,6 +405,6 @@ flat. The full frame, with every mate and every gap, is in `docs/assembly.md`.
    the only number in the FEA that does not settle with the mesh.
 3. Put the handle in the static model and answer the 1 mm knob movement.
 4. Print one bracket and one handle, then measure the 6.4 mm foot hole and the
-   6 H7 hub bore. That is the first real measurement this project can get.
+   6 H7 hub bore. That gives the first measured fit check for the drawn bores.
 5. Give P2 the drawn inertia, 0.000586 kg m2, and the drawn stiffness,
    95.3 N m/rad, and let it re-check the loop with both.

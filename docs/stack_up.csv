@@ -30,13 +30,13 @@ result,angle_at_handle,as_drawn,sensor offset from the joint axis,,,,,18.500000,
 result,angle_at_handle,as_drawn,"shaft twist at rated torque, reported not counted",,,,,0.156300,not counted,"3.13 times the budget; not counted, because the sensor measures the handle side, so this is compliance"
 contributor,angle_at_handle,sensor_on_axis_12_bit,"AS5600 quantisation, half a count",0.000000,-0.043945,0.043945,1.000000,,,"12 bit, 360 over 4096 counts, half a count either way"
 contributor,angle_at_handle,sensor_on_axis_12_bit,"bearing radial play, 37.0 mm lever",0.000000,-0.006968,0.006968,1.000000,,,0.0045 mm of radial play over 37.0 mm is 0.0070 deg
-contributor,angle_at_handle,sensor_on_axis_12_bit,clamp slip,0.000000,0.000000,0.000000,1.000000,,,day 3 holds 0.52 N m on the flat without slip
+contributor,angle_at_handle,sensor_on_axis_12_bit,clamp slip,0.000000,0.000000,0.000000,1.000000,,,stage 3 holds 0.52 N m on the flat without slip
 result,angle_at_handle,sensor_on_axis_12_bit,worst case angle error,,,,,0.050914,does not hold,"0.0509 deg against the 0.0500 deg budget, over by 0.0009 deg; the sensor on the axis, AS5600 as drawn"
 result,angle_at_handle,sensor_on_axis_12_bit,RSS angle error,,,,,0.044494,does not hold,root sum square of the contributions
 result,angle_at_handle,sensor_on_axis_12_bit,"shaft twist at rated torque, reported not counted",,,,,0.156300,not counted,"3.13 times the budget; not counted, because the sensor measures the handle side, so this is compliance"
 contributor,angle_at_handle,sensor_on_axis_14_bit,"14 bit sensor, half a count",0.000000,-0.010986,0.010986,1.000000,,,a 14 bit sensor is 0.0220 deg per count
 contributor,angle_at_handle,sensor_on_axis_14_bit,"bearing radial play, 37.0 mm lever",0.000000,-0.006968,0.006968,1.000000,,,0.0045 mm of radial play over 37.0 mm is 0.0070 deg
-contributor,angle_at_handle,sensor_on_axis_14_bit,clamp slip,0.000000,0.000000,0.000000,1.000000,,,day 3 holds 0.52 N m on the flat without slip
+contributor,angle_at_handle,sensor_on_axis_14_bit,clamp slip,0.000000,0.000000,0.000000,1.000000,,,stage 3 holds 0.52 N m on the flat without slip
 result,angle_at_handle,sensor_on_axis_14_bit,worst case angle error,,,,,0.017955,holds,"0.0180 deg against the 0.0500 deg budget, margin 0.0320 deg; the sensor on the axis, a 14 bit sensor"
 result,angle_at_handle,sensor_on_axis_14_bit,RSS angle error,,,,,0.013010,holds,root sum square of the contributions
 result,angle_at_handle,sensor_on_axis_14_bit,"shaft twist at rated torque, reported not counted",,,,,0.156300,not counted,"3.13 times the budget; not counted, because the sensor measures the handle side, so this is compliance"

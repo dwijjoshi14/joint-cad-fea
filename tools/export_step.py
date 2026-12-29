@@ -16,6 +16,7 @@ import argparse
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -32,8 +33,22 @@ INTERFACE_TOLERANCE_MM = 0.01
 try:
     import FreeCAD  # noqa: F401
     INSIDE_FREECAD = True
+    TOOL_LABEL = None
 except ImportError:
     INSIDE_FREECAD = False
+    TOOL_LABEL = None
+    if shutil.which(os.environ.get("FREECADCMD", "freecadcmd")) is None:
+        # No FreeCAD on this machine: run the same part scripts on CadQuery
+        # (OpenCASCADE) through the shim in this folder.
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        try:
+            import freecad_shim
+
+            FreeCAD = freecad_shim.install()
+            INSIDE_FREECAD = True
+            TOOL_LABEL = "CadQuery (OpenCASCADE) via tools/freecad_shim.py"
+        except ImportError:
+            pass
 
 
 def reexec_under_freecad():
@@ -173,7 +188,7 @@ def main():
 
     params = load_params()
     density = params["values"]["material_density_kg_m3"]["value"]
-    tool = "FreeCAD %s" % ".".join(str(v) for v in FreeCAD.Version()[0:3])
+    tool = TOOL_LABEL or "FreeCAD %s" % ".".join(str(v) for v in FreeCAD.Version()[0:3])
 
     shapes = build_all()
     paths = write_step(shapes)

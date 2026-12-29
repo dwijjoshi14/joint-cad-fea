@@ -15,6 +15,7 @@ import argparse
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -31,10 +32,24 @@ CLEARANCE_TOLERANCE_MM = 0.001
 INERTIA_TOLERANCE = 0.01
 
 try:
-    import FreeCAD
+    import FreeCAD  # noqa: F401
     INSIDE_FREECAD = True
+    TOOL_LABEL = None
 except ImportError:
     INSIDE_FREECAD = False
+    TOOL_LABEL = None
+    if shutil.which(os.environ.get("FREECADCMD", "freecadcmd")) is None:
+        # No FreeCAD on this machine: run the same part scripts on CadQuery
+        # (OpenCASCADE) through the shim in this folder.
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        try:
+            import freecad_shim
+
+            FreeCAD = freecad_shim.install()
+            INSIDE_FREECAD = True
+            TOOL_LABEL = "CadQuery (OpenCASCADE) via tools/freecad_shim.py"
+        except ImportError:
+            pass
 
 
 def reexec_under_freecad():
@@ -88,7 +103,7 @@ def main():
     params = load_params()
     values = params["values"]
     density = values["material_density_kg_m3"]["value"] / 1e9
-    tool = "FreeCAD %s" % ".".join(str(v) for v in FreeCAD.Version()[0:3])
+    tool = TOOL_LABEL or "FreeCAD %s" % ".".join(str(v) for v in FreeCAD.Version()[0:3])
 
     part_shapes = {}
     for name in PARTS:
@@ -192,7 +207,7 @@ def main():
         print("wrote %s" % os.path.relpath(BOM_PATH, ROOT))
         print("wrote %s" % os.path.relpath(CLEARANCE_PATH, ROOT))
         for key in ("moving_inertia_kg_m2", "handle_inertia_measured_kg_m2", "shaft_inertia_kg_m2"):
-            short = key.replace("_inertia_kg_m2", "").replace("_measured", "")
+            short = {"moving_inertia_kg_m2": "moving", "handle_inertia_measured_kg_m2": "handle", "shaft_inertia_kg_m2": "shaft"}[key]
             old = values.get(key, {}).get("value")
             if old is None or relative_error(inertia[short], old) > INERTIA_TOLERANCE:
                 print("NOTE %s is %.12f now, params/joint.json has %s" % (key, inertia[short], old))

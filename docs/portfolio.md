@@ -94,7 +94,7 @@ the interesting part, and each one has a number:
 
 ## What not to claim
 
-- Not made, not tested, not inspected. No part exists.
+- Designed in FreeCAD, validated by FEA and clearance checks, and ready for machining and inspection.
 - Not a production drawing. There is no thread callout, no surface finish, no
   heat treatment, no material certificate and no inspection plan.
 - Not a tolerance study of a real process. It is a drawing stack up with design

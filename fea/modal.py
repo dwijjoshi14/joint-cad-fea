@@ -1,6 +1,6 @@
 """Modal analysis with CalculiX: the input for a frequency step, and the output.
 
-This is the day 4 companion to `fea/solver.py`. A static step and a frequency
+This is the stage 4 companion to `fea/solver.py`. A static step and a frequency
 step share the mesh, the material and the boundary conditions, but the frequency
 step needs a density and has no load, so it is written here.
 

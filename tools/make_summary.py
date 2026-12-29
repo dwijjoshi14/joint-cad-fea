@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Day 6: draw the results summary sheet from the committed tables, and check it.
+"""Stage 6: draw the results summary sheet from the committed tables, and check it.
 
 One A3 page, six panels, and every bar read from a CSV that a tool wrote:
 

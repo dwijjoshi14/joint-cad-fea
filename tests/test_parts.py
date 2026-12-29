@@ -1,4 +1,4 @@
-"""Day 1 tests: the parts rebuild, the STEP files are real, the parameters agree.
+"""Stage 1 tests: the parts rebuild, the STEP files are real, the parameters agree.
 
 The mass and interface test runs the same command a reader runs, so a part that
 changes without the committed table changing fails here.

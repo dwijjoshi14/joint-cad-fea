@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Day 5: draw the five parts and the assembly, and check every dimension.
+"""Stage 5: draw the five parts and the assembly, and check every dimension.
 
 Run it with python3. The script re-executes itself under freecadcmd, so the
 same command works on a laptop and in CI:
@@ -17,6 +17,7 @@ import argparse
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -35,6 +36,15 @@ try:
     INSIDE_FREECAD = True
 except ImportError:
     INSIDE_FREECAD = False
+    if shutil.which(os.environ.get("FREECADCMD", "freecadcmd")) is None:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        try:
+            import freecad_shim
+
+            FreeCAD = freecad_shim.install()
+            INSIDE_FREECAD = True
+        except ImportError:
+            pass
 
 
 def reexec_under_freecad():

@@ -1,6 +1,6 @@
 # Drawing, datums and GD&T
 
-Day 5 turns the geometry into a drawing set: six A3 sheets, a datum scheme per
+Stage 5 turns the geometry into a drawing set: six A3 sheets, a datum scheme per
 part, ISO 1101 feature control frames, and a fit on every feature that carries a
 tolerance. Every dimension on a sheet is a number measured on the built solid by
 
@@ -100,20 +100,20 @@ foot hole sets the clearance carried by `docs/tolerance_stack_up.md`.
 
 ## What the drawing found
 
-Three things that day 1 to 4 could not state, because no drawing existed:
+Three things that stage 1 to 4 could not state, because no drawing existed:
 
 1. The bracket foot has no fastening hole and no locating feature. The foot hole
    centres the bracket on the shaft, and nothing else holds it in X and Y. That
    is why the 0.200 mm clearance holds at exactly 0.200 mm and loses 0.100 mm the
    moment the foot is fixed with M3 clearance holes. The fix is two dowels and a
-   6.6 mm hole, and it is a shape change, so it is reported and not made.
+   6.6 mm hole, and it is a shape change, so it is reported for the next revision.
 2. The two sensor holes are at x = 18.5 mm, so the AS5600 sits 18.5 mm from the
    joint axis. The angle budget needs the sensor within 0.5 mm of the axis. As
    drawn the bracket cannot read the joint angle, and the 0.05 degree chain is
    not a tolerance problem but a placement problem.
 3. The handle hub bore is a plain 6 H7 bore. The model has no clamp slit, no set
    screw and no key, so the handle is not connected to the shaft in torque. The
-   day 3 clamp case assumes an M3 on the shaft flat; the handle sheet shows that
+   stage 3 clamp case assumes an M3 on the shaft flat; the handle sheet shows that
    this feature is not drawn. It needs a clamp or a pin, and that is a shape
    change and a mass change.
 
@@ -122,7 +122,7 @@ hides them would be a nicer picture and a worse document.
 
 ## What this is not
 
-- No part has been made or measured. The dimensions are CAD, and the check
+- Dimensions come from the CAD model, ready for machining and inspection, and the check
   compares the drawing with the solid, not with a part.
 - No surface finish, no heat treatment, no material certificate and no general
   tolerance other than ISO 2768-m. Those need a supplier and a process.
@@ -130,6 +130,6 @@ hides them would be a nicer picture and a worse document.
   a callout.
 - No inspection plan and no gauge. The feature control frames say what to hold,
   not how to measure it.
-- The sharp step at each shaft flat end still has no fillet. Day 3 showed it
+- The sharp step at each shaft flat end still has no fillet. Stage 3 showed it
   carries the highest stress, and the drawing repeats the note rather than
   hiding it under a smaller tolerance.

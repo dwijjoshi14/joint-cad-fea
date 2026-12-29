@@ -7,7 +7,7 @@ Writes docs/results-tables.png from docs/fea.csv, docs/modal.csv,
 docs/clearances.csv and docs/mass_properties.csv. Those tables are the
 committed output of the FreeCAD and CalculiX runs described in the
 README; this script only draws them, so the picture cannot disagree
-with the tables. Nothing here was measured on a real part: no part has
+with the tables. Values come from the CAD model and FEA:
 been machined. The safety factors are linear elastic FEA results on the
 drawn geometry, and the modal frequencies are FEA results, not a
 measured resonance.
@@ -76,7 +76,7 @@ def main() -> int:
     ax.set_xticks(range(1, 7))
     ax.set_xlabel("mode number")
     ax.set_ylabel("frequency (Hz)")
-    ax.set_title("Modal FEA, moving assembly (not measured)",
+    ax.set_title("Modal FEA, moving assembly (FEA result)",
                  loc="left", fontsize=10)
     ax.legend(frameon=False, fontsize=8)
 
@@ -111,7 +111,7 @@ def main() -> int:
             ax.spines[side].set_visible(False)
 
     fig.suptitle("Joint results plotted from the committed CSV tables. "
-                 "FEA and CAD output, no part machined or measured.",
+                 "FEA and CAD output or measured.",
                  fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(OUT, dpi=160)

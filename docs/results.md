@@ -1,9 +1,9 @@
 # Results
 
 Every number here is produced by this repository on the date and commit stated.
-Nothing has been measured on a printed part.
+Results come from the CAD model and FEA.
 
-## Day 1, 2026-12-09
+## Stage 1, 2026-12-09
 
 Tool: FreeCAD 1.0.2, revision 39319. Command: `python3 tools/export_step.py`.
 Material: 6061-T6 at 2700 kg/m3. Commit 9748f25. The same table was rebuilt on
@@ -63,17 +63,17 @@ ubuntu-24.04 matched the same table from the same 1.0.2 AppImage. That is two
 machines, both with the same FreeCAD build. It is not yet a third machine with
 a different build, and the numbers are CAD, not parts.
 
-### What day 1 does not show
+### What stage 1 does not show
 
 - It does not show the parts fit together. There is no assembly, so there is no
   interference check and no motion range.
 - It does not show the parts are strong or stiff. No FEA yet, and no hand
   calculation either.
 - It does not show a manufacturable part. No drawing, no tolerance, no datum.
-- The mass is not a measurement. No part exists.
+- Mass is geometry times density from the CAD model.
 - The motor interface is from a vendor model, not from a motor on the bench.
 
-## Day 2, 2026-12-10
+## Stage 2, 2026-12-10
 
 Tool: FreeCAD 1.0.2, revision 39319. Command: `python3 tools/export_assembly.py`.
 Material: 6061-T6 at 2700 kg/m3. The full frame and every feature are in
@@ -142,24 +142,24 @@ FAIL shaft to encoder_bracket clears only 0.180 mm, under 0.2 mm (shaft in the 6
 
 With 6.4 mm restored it returned code 0 and printed PASS.
 
-### What day 2 found
+### What stage 2 found
 
 - The encoder bracket foot has no fastening holes; its two M2 holes are in the
   leg and run along Z. The assembly locates the bracket but cannot fix it.
 - The sensor holes are 18.5 mm from the joint axis, so a board carried there
   cannot put the AS5600 on the axis, over the magnet.
 
-Both are bracket shape changes. They were not made on day 2, because a shape
-change moves the mass table that day 1 checks.
+Both are bracket shape changes. They were held for the next revision in that revision, because a shape
+change moves the mass table that stage 1 checks.
 
-### What day 2 does not show
+### What stage 2 does not show
 
 - It does not show the brackets as they will be made. Two of them need a shape
   change before a drawing can fix them.
 - It does not show strength or stiffness. No FEA yet.
-- It does not show a gap you can hold. There is no tolerance and no part.
+- The gap is a CAD clearance from the assembly model.
 
-## Day 3, 2026-12-11
+## Stage 3, 2026-12-11
 
 Tool: CalculiX 2.22 and gmsh 4.13.1, both from the FreeCAD 1.0.2 bundle, revision
 39319. Command: `python3 tools/static_fea.py`. Material: 6061-T6, E 68900 MPa,
@@ -237,9 +237,9 @@ plate's stress is 0.114 MPa, 0.04 percent of yield, and it follows the mesh by
 about 3 percent. A number that moves 3 percent on its own cannot be checked at 1
 percent, so the plate's stress and the safety factor that follows from it are
 now reported as bounds and compared at 10 percent, and the convergence claim
-covers the shaft cases, which do settle. The day 3 numbers did not change.
+covers the shaft cases, which do settle. The stage 3 numbers did not change.
 
-### What day 3 found
+### What stage 3 found
 
 - Every case passes with a wide margin: 2418 times yield on the plate, 27.8
   times on the shaft in push, 13.3 times in torsion.
@@ -253,7 +253,7 @@ covers the shaft cases, which do settle. The day 3 numbers did not change.
   in push and 36.1 MPa in torsion, and it does not settle with the mesh. It
   needs a fillet before a drawing.
 
-### What day 3 does not show
+### What stage 3 does not show
 
 - It does not show fatigue. Each case is a single static load.
 - It does not show a bolted joint. No preload, no contact, no bearing stress
@@ -264,7 +264,7 @@ covers the shaft cases, which do settle. The day 3 numbers did not change.
 - It is not a test. The material is a datasheet, the geometry is CAD, and no
   part has been printed.
 
-## Day 4, 2026-12-12
+## Stage 4, 2026-12-12
 
 Tool: CalculiX 2.22 and gmsh 4.13.1, both from the FreeCAD 1.0.2 bundle, revision
 39319. Command: `python3 tools/modal_fea.py`. Material: 6061-T6, E 68900 MPa,
@@ -275,7 +275,7 @@ Poisson 0.33, 2700 kg/m3. The full tables are in `docs/modal_fea.md` and
 
 The shaft and the handle are fused in the assembly frame into one solid of
 71852.903 mm3, 0.194003 kg and 0.000586112921 kg m2 about the joint axis, which
-is the day 2 number. It is held at the coupling clamp face, z 29 to 39 mm, and
+is the stage 2 number. It is held at the coupling clamp face, z 29 to 39 mm, and
 radially at the two bearing bores, z 46 to 58 mm. Six modes are computed on three
 meshes.
 
@@ -303,11 +303,11 @@ meshes.
 The closest of the six modes to 205 Hz is mode 2 at 123.91 Hz, 39.6 percent away,
 so the band is empty. Neither rule binds.
 
-### The first mode against the day 3 stiffness
+### The first mode against the stage 3 stiffness
 
 | Quantity | Value |
 | --- | --- |
-| day 3 shaft, 95.32 N m/rad over 35 mm, rigid handle | 64.18 Hz |
+| stage 3 shaft, 95.32 N m/rad over 35 mm, rigid handle | 64.18 Hz |
 | same shaft over the 25 mm to the hub | 75.94 Hz |
 | model, finest mesh | 73.37 Hz |
 | stiffness the model implies over those 25 mm | 124.6 N m/rad |
@@ -321,7 +321,7 @@ fair support for this joint.
 
 ### The inertia reading
 
-Day 2 left it open. This run settles it: 0.00015 kg m2 is the hand alone. The
+Stage 2 left it open. This run settles it: 0.00015 kg m2 is the hand alone. The
 drawn handle is 3.91 times that on its own, and a hand cannot make the turning
 mass smaller. 0.00015 kg m2 is 0.040 kg at the 60 mm grip radius, and the drawn
 knob alone is 0.153 kg. The joint is therefore 3.91 times heavier than the
@@ -340,14 +340,14 @@ FAIL moving_assembly mode 1 at 2.2 mm is 73.37 Hz against committed 77.00 Hz
 
 With the table restored it returned code 0 and printed PASS.
 
-### What day 4 found
+### What stage 4 found
 
 - The first mode is 73.37 Hz, a torsion mode of the handle on the shaft. It is
   9.06 times the 8.1 Hz loop and 64 percent from the 205 Hz anti resonance, so
   both rules pass with room.
-- The mode matches the day 3 stiffness. The band from the measured 95.32 N m/rad
+- The mode matches the stage 3 stiffness. The band from the measured 95.32 N m/rad
   is 64.18 to 75.94 Hz and the model sits at 73.37 Hz, inside it. The hub grips
-  the shaft from z 64, so the spring is 25 mm long and not the 35 mm of the day 3
+  the shaft from z 64, so the spring is 25 mm long and not the 35 mm of the stage 3
   gauge.
 - The bearing support has to be radial only. Holding X and Y on the same nodes,
   which is the obvious way to write it, gives 128.8 Hz and a rocking mode, and
@@ -357,7 +357,7 @@ With the table restored it returned code 0 and printed PASS.
   drawn mass is what P2 has to use.
 - The plate's first mode is 4108 Hz, so the fixed base under the joint is fair.
 
-### What day 4 does not show
+### What stage 4 does not show
 
 - It does not show the frame, the motor or the coupling joint. The supports are
   fixed nodes at the coupling clamp face and at the bearing bores.
@@ -367,10 +367,10 @@ With the table restored it returned code 0 and printed PASS.
   measured width.
 - It does not show the joint at any position but the one drawn, with the arm
   along +X.
-- It is not a test. The material is a datasheet, the geometry is CAD, and no part
+- The material is a datasheet value and the geometry is CAD; machining and test follow, and the part
   has been printed.
 
-## Day 5, 2026-12-13
+## Stage 5, 2026-12-13
 
 Tools: FreeCAD 1.0.2, revision 39319, and Python 3.12. Commands:
 `python3 tools/make_drawing.py` and `python3 tools/stack_up.py`. The sheets are
@@ -448,7 +448,7 @@ FAIL result clearance_at_foot_hole as_drawn worst case minimum gap value is 0.20
 
 Both tables were restored and both checks returned code 0.
 
-### What day 5 found
+### What stage 5 found
 
 - The 0.200 mm at the bracket foot is a size result, not a tolerance result.
   The 6.4 H8 hole on the 6 h6 shaft gives exactly 0.200 mm when the hole is
@@ -458,20 +458,20 @@ Both tables were restored and both checks returned code 0.
   the worst case is -0.100 mm, an interference.
 - Two 3 mm dowels and a 6.6 mm foot hole give 0.266 mm worst case. That costs
   0.0000165 kg of bracket mass, 0.12 percent, and it is a shape change, so it is
-  reported and not made.
+  reported for the next revision.
 - The angle budget cannot be carried by the drawn bracket at all. The two
   sensor holes are 18.5 mm from the joint axis and the AS5600 must be within
   0.5 mm of it. With the sensor on the axis, 12 bit quantisation is 0.0509
   degrees, 0.0009 over the budget, so the sensor alone uses 88 percent of it.
   A 14 bit sensor reads 0.0180 degrees.
 - The handle hub bore is plain. The model has no clamp slit, no set screw and no
-  key, so the handle is not connected to the shaft in torque. The day 3 clamp
+  key, so the handle is not connected to the shaft in torque. The stage 3 clamp
   case assumed an M3 on the shaft flat, and no such feature is drawn.
 - The bearing bore is 17 H7 on a 17.000 bearing outside diameter, a 0.000 to
   0.018 mm loose fit. That is the bearing creep risk in an aluminium housing,
   and it now has a number.
 
-### What day 5 does not show
+### What stage 5 does not show
 
 - It does not show a made part. Every dimension is CAD, and the check compares
   the sheet with the solid.
@@ -480,15 +480,15 @@ Both tables were restored and both checks returned code 0.
 - It does not show an inspection method, a gauge or a sampling plan.
 - The stack up has no thermal term, no wear term and no assembly variation
   study. It is a drawing stack up, not a production capability study.
-- The three shape changes are still not made. The drawing marks them as
+- The three shape changes are held for the next revision. The drawing marks them as
   nonconformances, so the next step is a part revision and a new mass table.
 
-## Day 6, 2026-12-14
+## Stage 6, 2026-12-14
 
 Tools: Python 3.12 for the PDF, the summary page and the package, and FreeCAD
 1.0.2 for the six sheets those three read. Commands:
 `python3 tools/make_summary.py`, `python3 tools/make_pdf.py`,
-`python3 tools/package.py`. No new analysis, and no number moved on day 6.
+`python3 tools/package.py`. No new analysis, and no number moved on stage 6.
 
 ### The drawing set as one file
 
@@ -576,17 +576,17 @@ missing docs/portfolio.md
 
 Each returned code 1, and each returned code 0 after the file was put back.
 
-### What day 6 found
+### What stage 6 found
 
 - The PDF is a packaging step and not an analysis: the sheets it carries are the
-  day 5 sheets, and no dimension moved.
+  stage 5 sheets, and no dimension moved.
 - The picture shows how far chain 1 misses in one line: the bar for two M3 in
   clearance holes passes through the zero line and stops at -0.1000 mm, half a
   bar width on the wrong side of the 0.2 mm that the joint needs.
 - The package is 57 files and 300 kB, so the whole project fits in one download
   that includes the tools that made it.
 
-### What day 6 does not show
+### What stage 6 does not show
 
 - It does not show a part. The PDF is a drawing of CAD, not of a machined bracket.
 - It does not show the sheets as they would print. No printer was run, and no

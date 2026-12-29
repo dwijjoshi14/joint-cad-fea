@@ -1,4 +1,4 @@
-"""Day 3 tests: the three load cases pass, and every number stopped moving.
+"""Stage 3 tests: the three load cases pass, and every number stopped moving.
 
 The heavy run is the FEA check step in the build. These tests read the table it
 writes, so they fail if a mesh refinement, a load or a material change moves a
@@ -123,7 +123,7 @@ class TestClampAndStiffness(unittest.TestCase):
     def test_the_shaft_stiffness_is_recorded_with_a_source(self):
         entry = self.values["shaft_torsion_stiffness_nm_per_rad"]
         self.assertEqual(entry["kind"], "measured")
-        self.assertIn("day 3", entry["source"])
+        self.assertIn("stage 3", entry["source"])
         # 6061-T6 at 25.9 GPa is a third of the 250 N m/rad the control model
         # gets from steel, so this number must be well under 250.
         self.assertLess(entry["value"], 250.0)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Day 3: static finite element analysis on the mount plate and the shaft.
+"""Stage 3: static finite element analysis on the mount plate and the shaft.
 
 Three load cases come from docs/requirements.md:
 

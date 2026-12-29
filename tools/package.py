@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Day 6: put the released artefacts in one zip a reader can download.
+"""Stage 6: put the released artefacts in one zip a reader can download.
 
 The package holds the report, the drawing set as PDF and as six SVG sheets, the
 summary page, every table, and the scripts that wrote them. It is built from an

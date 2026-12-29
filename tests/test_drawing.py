@@ -1,4 +1,4 @@
-"""Day 5 tests: the sheets rebuild, the table matches, and the fits agree.
+"""Stage 5 tests: the sheets rebuild, the table matches, and the fits agree.
 
 The drawing test runs the same command a reader runs, so a part that changes
 without its sheet and its committed table changing fails here.

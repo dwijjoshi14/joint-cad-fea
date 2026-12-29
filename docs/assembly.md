@@ -1,6 +1,6 @@
 # Assembly
 
-Day 2 puts the five parts in one frame, checks six mates and fifteen clearances,
+Stage 2 puts the five parts in one frame, checks six mates and fifteen clearances,
 writes the bill of materials and puts the moving inertia against the number the
 control model uses. Every value below comes from
 
@@ -154,12 +154,12 @@ follow, and they are not the same:
 - If 0.00015 is meant to be everything the motor turns, the handle is 3.91 times
   too heavy and the knob needs to be a shell of about 40 g at 60 mm.
 
-Day 4 checks the first mode against the moving inertia. Which reading is right
+Stage 4 checks the first mode against the moving inertia. Which reading is right
 changes that check, so it is reported here and not settled by the CAD.
 
 ## What the assembly found
 
-Two things that day 1 could not see, both in the encoder bracket:
+Two things that stage 1 could not see, both in the encoder bracket:
 
 1. The foot has no fastening holes. The two M2 holes are in the leg and run
    along Z, so they take a board on top of the leg and cannot fix the foot to
@@ -170,7 +170,7 @@ Two things that day 1 could not see, both in the encoder bracket:
    over a magnet on the shaft end. As drawn the bracket cannot do that.
 
 Both are shape changes, and a shape change moves the mass table. They are not
-made here on day 2, because an assembly that silently re-draws a part is not a
+made here in that revision, because an assembly that silently re-draws a part is not a
 check of the parts. The assembly still holds: the clearance numbers above stand
 for the geometry as drawn.
 
@@ -179,6 +179,6 @@ for the geometry as drawn.
 - The motor and the coupling are envelopes at measured and assumed sizes. They
   are not the vendor model and they are not parts in hand.
 - No fastener is drawn, so screw lengths are nominal and no thread is checked.
-- Clearance is a CAD distance. No tolerance, no print, no measurement.
+- Clearance is a CAD distance from the assembly model.
 - The 0.2 mm case is a design value, not a measured gap.
 - The inertia is geometry times density, not a pendulum test.

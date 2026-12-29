@@ -1,4 +1,4 @@
-"""Day 2 tests: the assembly closes, the clearances hold, the inertia is recorded.
+"""Stage 2 tests: the assembly closes, the clearances hold, the inertia is recorded.
 
 The heavy test runs the same command a reader runs, so a part that moves in the
 assembly without the committed tables changing fails the build.

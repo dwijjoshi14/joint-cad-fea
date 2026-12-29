@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Day 4: modal finite element analysis on the assembly.
+"""Stage 4: modal finite element analysis on the assembly.
 
 The moving parts are the shaft and the handle, clamped together on the upper
 flat and supported by the coupling at one end and the two 606 bearings in the
@@ -10,7 +10,7 @@ rules in docs/requirements.md:
     first mode above 8.1 Hz, 10 times the 0.81 Hz position loop
     first mode at least 20 percent away from the 205 Hz anti resonance
 
-The measured shaft stiffness from day 3 is used, not the control model's steel
+The measured shaft stiffness from stage 3 is used, not the control model's steel
 value, because it changes the first mode by a third.
 
     python3 tools/modal_fea.py
@@ -66,7 +66,7 @@ HUB_LENGTH_MM = 20.0
 HUB_RADIUS_MM = 10.0
 KNOB_TOP_Z = 113.9
 
-# Gauge of the day 3 stiffness measurement: clamp face at z 39 to the centre of
+# Gauge of the stage 3 stiffness measurement: clamp face at z 39 to the centre of
 # the upper flat at z 74. In this model the hub grips the shaft from z 64, so the
 # same shaft is 25 mm long between the clamp and the grip.
 DAY3_GAUGE_MM = 35.0
@@ -284,7 +284,7 @@ def main():
     stiffness = values["shaft_torsion_stiffness_nm_per_rad"]["value"]
     inertia = values["moving_inertia_kg_m2"]["value"]
 
-    print("the moving body, built by freecadcmd from the day 1 part scripts")
+    print("the moving body, built by freecadcmd from the stage 1 part scripts")
     build_moving_step()
     print()
     print("closed form check, so the modal pipeline is tested before it is used")
@@ -320,16 +320,16 @@ def main():
                 print("  mode %d  %8.2f Hz  %s" % (number, frequency, note))
             print()
 
-    # The torsion mode against the closed form band. Day 3 measured 95.3 N m/rad
+    # The torsion mode against the closed form band. Stage 3 measured 95.3 N m/rad
     # over a 35 mm gauge; the hub grips the shaft at z 64, so the same shaft is
-    # 25 mm long here and the band runs from the day 3 number to 35/25 of it.
+    # 25 mm long here and the band runs from the stage 3 number to 35/25 of it.
     low = modal.torsion_frequency_hz(stiffness, inertia)
     high = modal.torsion_frequency_hz(stiffness * DAY3_GAUGE_MM / ASSEMBLY_GAUGE_MM, inertia)
     first = by_case[("moving_assembly", 1)][-1]
     implied = inertia * (2.0 * math.pi * first) ** 2
 
     print("first mode against the closed form")
-    print("  day 3 shaft, 95.32 N m/rad over %.0f mm, rigid handle: %6.2f Hz" % (DAY3_GAUGE_MM, low))
+    print("  stage 3 shaft, 95.32 N m/rad over %.0f mm, rigid handle: %6.2f Hz" % (DAY3_GAUGE_MM, low))
     print("  same shaft over the %.0f mm to the hub:                  %6.2f Hz" % (ASSEMBLY_GAUGE_MM, high))
     print("  model, finest mesh:                                   %6.2f Hz" % first)
     print("  the model implies %.1f N m/rad over the %.0f mm gauge, and a plain 6 mm shaft"
@@ -337,7 +337,7 @@ def main():
     print("  over that length is %.1f N m/rad" % (
         solver.shear_modulus() * math.pi * 6.0 ** 4 / 32.0 * ASSEMBLY_GAUGE_MM ** -1.0 / 1000.0))
     if first < BRACKET_LOW * low:
-        failures.append("first mode %.2f Hz is under the day 3 closed form %.2f Hz" % (first, low))
+        failures.append("first mode %.2f Hz is under the stage 3 closed form %.2f Hz" % (first, low))
     if first > BRACKET_HIGH * high:
         failures.append("first mode %.2f Hz is over the closed form %.2f Hz" % (first, high))
 

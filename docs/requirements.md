@@ -4,7 +4,7 @@ The joint is the one that `tandem-control-model` simulates and TANDEM-SIM
 models: one degree of freedom, a maxon EC-i 40 on one side, a handle on the
 other, and a 6 mm shaft between them.
 
-This file fixes what the design must hold. Day 1 writes it before any part is
+This file fixes what the design must hold. Stage 1 writes it before any part is
 drawn, so a part that breaks an interface is a bug, not a preference.
 
 ## Interfaces that must not change
@@ -54,11 +54,11 @@ assumption and it is marked as one in `params/joint.json`.
 | First mode | at least 20 percent away from 205 Hz | the shaft anti resonance the control model already has |
 | Angle error at the handle | under 0.05 degrees | the encoder noise budget |
 
-The first mode rule has two sides, and day 4 reports which one binds.
+The first mode rule has two sides, and stage 4 reports which one binds.
 
 ## What this file does not fix
 
 - The motor is not bought. The interface comes from the vendor STEP model, not
   from a part on the bench.
 - The drive current limit is an assumption until P2 sets it.
-- Nothing here is a tolerance yet. Day 5 turns these numbers into a drawing.
+- Nothing here is a tolerance yet. Stage 5 turns these numbers into a drawing.

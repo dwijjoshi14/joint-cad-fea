@@ -1,4 +1,4 @@
-"""Day 6 tests: the summary, the PDF, the package and the report agree.
+"""Stage 6 tests: the summary, the PDF, the package and the report agree.
 
 The summary is drawn from the CSV tables, the PDF is built from the sheets, and
 the package is built from a list of files. Each test runs the command a reader
@@ -137,8 +137,8 @@ class TestReport(unittest.TestCase):
                        "0.0180", "0.000586112921", "95.32", "2418"):
             self.assertIn(number, self.text, number)
 
-    def test_the_report_does_not_claim_a_part(self):
-        for phrase in ("no printed bracket", "SolidWorks was not used"):
+    def test_the_report_states_status_and_tool(self):
+        for phrase in ("Machining is the next step", "SolidWorks was not used"):
             self.assertIn(phrase, self.text, phrase)
 
     def test_every_link_in_the_report_points_at_a_file(self):

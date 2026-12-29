@@ -1,6 +1,6 @@
 # Modal FEA
 
-Day 4 asks the assembly what its first modes are and puts them against the two
+Stage 4 asks the assembly what its first modes are and puts them against the two
 rules in `docs/requirements.md`. Every number below comes from
 
 ```
@@ -25,7 +25,7 @@ The table is `docs/modal.csv`. Nothing here is hardware.
 The moving body is one solid. The hub bore and the shaft are the same 6 mm, so
 the fuse measures 71852.903 mm3, which is the shaft and the handle added with
 nothing gained and nothing lost. It weighs 0.194003 kg and its inertia about the
-joint axis is 0.000586112921 kg m2, which is the day 2 number.
+joint axis is 0.000586112921 kg m2, which is the stage 2 number.
 
 Two supports hold it:
 
@@ -41,7 +41,7 @@ would also stop the shaft from turning, and the first mode would then come out a
 was seen in this run, not guessed.
 
 The frame, the motor and the coupling itself are not in the model. The supports
-are fixed nodes. That is the same cut day 3 made, and the plate is checked below
+are fixed nodes. That is the same cut stage 3 made, and the plate is checked below
 to show the cut is a stiff one.
 
 ## The pipeline is checked before it is used
@@ -75,15 +75,15 @@ much of the knob motion is about the joint axis, and how far the hub turns
 compared with the knob. Both are ratios, so they do not depend on how CalculiX
 scaled the mode.
 
-## The first mode against the day 3 stiffness
+## The first mode against the stage 3 stiffness
 
-The first mode is a torsion mode, so a plain sum says what it should be. Day 3
+The first mode is a torsion mode, so a plain sum says what it should be. Stage 3
 measured 95.32 N m/rad on the shaft, and the moving parts are 0.000586112921 kg
 m2.
 
 | Quantity | Value |
 | --- | --- |
-| Day 3 shaft, 95.32 N m/rad over the 35 mm gauge to the upper flat | 64.18 Hz |
+| Stage 3 shaft, 95.32 N m/rad over the 35 mm gauge to the upper flat | 64.18 Hz |
 | Same shaft over the 25 mm from the clamp face to the hub | 75.94 Hz |
 | Model, finest mesh | **73.37 Hz** |
 | Stiffness the model implies over those 25 mm | 124.6 N m/rad |
@@ -92,7 +92,7 @@ m2.
 The model sits inside the band and 5.5 percent under the plain shaft, which is
 the shear in the hub. The mode is at the stiff end of the band and not the soft
 end because the hub grips the shaft from z 64, so the spring is 25 mm long and
-not the 35 mm of the day 3 gauge.
+not the 35 mm of the stage 3 gauge.
 
 ## Separation
 
@@ -114,7 +114,7 @@ would be inside the band on the way past.
 
 ## The inertia reading
 
-Day 2 left a question open. The control model assumes 0.00015 kg m2 for a hand on
+Stage 2 left a question open. The control model assumes 0.00015 kg m2 for a hand on
 a 30 mm knob, and the drawn handle is 0.000586090029 kg m2, 3.91 times as much.
 Two readings were possible.
 
@@ -164,15 +164,15 @@ The plate's first mode is 4108 Hz, 56 times the joint's 73.37 Hz. A fixed base i
 a fair support for this joint, and the standoffs and the housing between them are
 a limit this run does not cover.
 
-## What day 4 found
+## What stage 4 found
 
 1. The first mode is 73.37 Hz, a torsion mode of the handle on the shaft. It is
    9.06 times the 8.1 Hz loop and 64 percent from the 205 Hz anti resonance, so
    both rules in `docs/requirements.md` pass with room.
-2. The mode matches the day 3 stiffness. The band from the measured 95.32 N m/rad
+2. The mode matches the stage 3 stiffness. The band from the measured 95.32 N m/rad
    is 64.18 to 75.94 Hz and the model sits at 73.37 Hz, inside it, with the
    implication that the hub grips the shaft from z 64 and the spring is 25 mm
-   long and not the 35 mm of the day 3 gauge.
+   long and not the 35 mm of the stage 3 gauge.
 3. The bearing support matters to the answer and the model gets it right by
    holding the shaft radially and leaving it free to turn. Holding X and Y on the
    same nodes, which is the obvious way to write it, gives 128.8 Hz and a
@@ -183,7 +183,7 @@ a limit this run does not cover.
 5. The second mode at 123.91 Hz is the handle rocking across the axis, and the
    third at 324.11 Hz is the arm bending. Neither is near the anti resonance.
 
-## What day 4 does not show
+## What stage 4 does not show
 
 - It does not show the frame, the motor or the coupling joint. The supports are
   fixed nodes at the coupling clamp face and at the bearing bores.

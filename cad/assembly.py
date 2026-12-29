@@ -1,4 +1,4 @@
-"""Day 2 assembly: the five parts in one frame, plus two reference envelopes.
+"""Stage 2 assembly: the five parts in one frame, plus two reference envelopes.
 
 Global frame: the joint axis is Z, z = 0 is the motor flange face, +Z points
 from the motor to the handle.

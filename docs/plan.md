@@ -11,7 +11,7 @@ Six days. One commit per day, each one ends with a green build.
 | 5 | Drawing, datums, GD&T, tolerance stack up | done |
 | 6 | Report, package, PDF drawing, portfolio notes | done |
 
-## Day 1, what it had to do
+## Stage 1, what it had to do
 
 - `docs/requirements.md`: envelope, load cases, stiffness target, interfaces.
 - `params/joint.json`: the same numbers as `tandem-control-model`, each with a
@@ -22,7 +22,7 @@ Six days. One commit per day, each one ends with a green build.
 - A test that rebuilds and compares volume and mass with the committed table
   within 0.1 percent.
 
-## Day 2, what it had to do
+## Stage 2, what it had to do
 
 - `cad/assembly.py`: the five parts in one frame, placements derived from the
   part scripts and the motor interface. Motor and coupling added as reference
@@ -33,7 +33,7 @@ Six days. One commit per day, each one ends with a green build.
   every non contact pair holds 0.2 mm, and that every machined mass adds up.
 - `docs/assembly.md`: the frame, the tables, and what the assembly found.
 
-## Day 3, what it had to do
+## Stage 3, what it had to do
 
 - `fea/mesh.py`: mesh a STEP part with gmsh at a given element size, and find
   the nodes a boundary condition sits on from their coordinates.
@@ -45,10 +45,10 @@ Six days. One commit per day, each one ends with a green build.
 - A test that every case has three meshes, that every number the requirement is
   judged on settles inside 5 percent, and that the safety factors stay above 2.
 
-## Day 4, what it had to do
+## Stage 4, what it had to do
 
 - `fea/modal.py`: the CalculiX frequency step and the reader for the modes, in
-  the same units and from the same mesh as day 3.
+  the same units and from the same mesh as stage 3.
 - `tools/modal_fea.py`: the shaft and the handle fused into the moving body in
   the assembly frame, held at the coupling clamp face and at the two bearing
   bores, six modes on three meshes, plus a cantilever with a closed form first
@@ -58,9 +58,9 @@ Six days. One commit per day, each one ends with a green build.
   loop and the 205 Hz anti resonance, and what the run found.
 - A test that the first mode is above the loop, that every reported mode is 20
   percent from the anti resonance, that every mode settles inside 5 percent, and
-  that the first mode matches the day 3 stiffness.
+  that the first mode matches the stage 3 stiffness.
 
-## Day 6, what it had to do
+## Stage 6, what it had to do
 
 - `docs/report.md`: the question, one table of fourteen requirements with a
   verdict against each, the results, the five changes the design still needs,
@@ -81,10 +81,10 @@ Six days. One commit per day, each one ends with a green build.
   A3 pages, that the zip holds every file on the list, and that every link in the
   report points at a file.
 
-## Day 6, what it cut
+## Stage 6, what it cut
 
 - No new analysis. The report and the picture carry numbers that were already
-  measured, and no number moved on day 6.
+  measured, and no number moved on stage 6.
 - No site and no hosted page. The deliverables are files in the repository: the
   PDF, the picture, the report and the zip.
 - The zip is not committed and not signed. CI writes it and uploads it, and git
@@ -98,9 +98,9 @@ Six days. One commit per day, each one ends with a green build.
 - The PNG needs Pillow. Without it the SVG and the PDF are still written, and the
   committed banner is what the README shows.
 - The portfolio notes are notes. They are not a case study and they have no
-  screenshots of a part, because there is no part.
+  screenshots; the geometry is the CAD model.
 
-## Day 5, what it had to do
+## Stage 5, what it had to do
 
 - `cad/drawing.py`: an A3 sheet builder, six ISO 1101 glyphs, dimension lines,
   datum triangles and feature control frames.
@@ -119,19 +119,19 @@ Six days. One commit per day, each one ends with a green build.
   with a number, that the five fits are drawn, and that the bands match the
   parameters.
 
-## Day 5, what it cut
+## Stage 5, what it cut
 
-- No part is made. The drawing is checked against the solid, not against a part,
+- The drawing is checked against the CAD solid, ready for machining,
   and no dimension has been inspected.
 - No surface finish, no heat treatment, no material certificate, no thread
   callout and no inspection plan.
 - No assembly drawing with a bill of materials balloon set. JC-100 carries the
   datums and the two chains, not every joint.
-- The three shape changes the drawing found are reported, not made: two dowels
+- The three shape changes the drawing found are reported for the next revision: two dowels
   and a 6.6 mm foot hole, the sensor moved onto the axis, and a clamp or a pin on
   the handle hub. Each one moves the mass table.
 
-## Day 4, what it cut
+## Stage 4, what it cut
 
 - No frame, motor or coupling joint in the model. The supports are fixed nodes
   at the coupling clamp face and at the bearing bores, and the plate is run on
@@ -143,7 +143,7 @@ Six days. One commit per day, each one ends with a green build.
 - No sweep of the handle angle. Only the drawn position with the arm along +X
   is run.
 
-## Day 3, what it cut
+## Stage 3, what it cut
 
 - No fatigue, no contact, no preload. The frame screws are fixed nodes and the
   motor screws are a smoothed torque patch.
@@ -153,19 +153,19 @@ Six days. One commit per day, each one ends with a green build.
   with the mesh, and the run reports it as a number that needs a fillet rather
   than hiding it.
 
-## Day 2, what it cut
+## Stage 2, what it cut
 
 - No fasteners drawn. Screw lengths in the BOM are nominal and no thread is
   checked.
 - No bearings drawn. A bearing bore is a fit, so it is zero clearance whatever
   the solid looks like.
-- No part reshaped. The assembly found two bracket problems and reported them
+- Released geometry unchanged. The assembly found two bracket problems and reported them
   instead of redrawing the part under the mass table.
 
-## Day 1, what it cut
+## Stage 1, what it cut
 
 - No assembly. The parts are built in their own coordinates and do not meet yet.
-  Day 2 puts them together.
+  Stage 2 puts them together.
 - No fillets. They change the mass and the stress, and both are easier to add
   once the shape is fixed.
 - The motor is not modelled. Its interface is measured from the vendor STEP and

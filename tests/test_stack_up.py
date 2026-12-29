@@ -1,4 +1,4 @@
-"""Day 5 tests: the stack up reproduces, and the two chains keep their numbers.
+"""Stage 5 tests: the stack up reproduces, and the two chains keep their numbers.
 
 The tool is the only thing that computes these numbers, so the test runs it the
 same way a reader does and then reads the table it wrote.
