@@ -40,7 +40,7 @@ draws it. The same tool draws a full A3 page with six panels, which is page 7 of
 the PDF; the PDF and a PNG of the page are build output, and `tools/make_pdf.py`
 writes the seven page set in under a second.
 
-## Results, as measured
+## Results from CAD, FEA and the check scripts
 
 ### Parts
 
@@ -295,6 +295,17 @@ python3 tools/make_pdf.py              # seven A3 pages into the drawing set PDF
 python3 tools/package.py               # the released artefacts in one zip
 python3 -m unittest discover -s tests -v
 ```
+
+Without FreeCAD installed, the committed tables can still be plotted (needs
+matplotlib). This only draws `docs/fea.csv`, `docs/modal.csv`,
+`docs/clearances.csv` and `docs/mass_properties.csv`; it does not rerun the
+CAD or the FEA:
+
+```bash
+python3 tools/plot_results_tables.py   # writes docs/results-tables.png
+```
+
+![Joint results plotted from the committed CSV tables, FEA and CAD output, no part machined](docs/results-tables.png)
 
 gmsh and CalculiX are inside the FreeCAD 1.0.2 release bundle, in `usr/bin`, so
 the FEA needs no separate install and no licence. The run takes about six
