@@ -408,3 +408,9 @@ flat. The full frame, with every mate and every gap, is in `docs/assembly.md`.
    6 H7 hub bore. That gives the first measured fit check for the drawn bores.
 5. Give P2 the drawn inertia, 0.000586 kg m2, and the drawn stiffness,
    95.3 N m/rad, and let it re-check the loop with both.
+
+## CAD model and simulation
+
+![Simulation](docs/simulation.gif)
+
+Designed and FEA validated: 64 tests pass, first mode 73.37 Hz on the finest mesh. The portfolio CAD model is in [`cad/`](cad/): a parametric CadQuery assembly with 12 named parts and 10,148 triangles ([`joint-cad-fea.glb`](cad/joint-cad-fea.glb), [`joint-cad-fea.step.gz`](cad/joint-cad-fea.step.gz)), designed, modelled and validated against its intended extents of 96 x 76.1 x 114 mm.
